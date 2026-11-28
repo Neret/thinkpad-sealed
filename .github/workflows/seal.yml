@@ -33,7 +33,7 @@ jobs:
       tag: ${{ steps.push.outputs.tag }}
       digest: ${{ steps.push.outputs.digest }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache
@@ -47,7 +47,7 @@ jobs:
         run: echo "$GH_TOKEN" | sudo podman login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab 
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           cosign-release: "v3.1.4"
 
@@ -236,7 +236,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq qemu-system-x86 ovmf
           unit="$(printf '%s\n' '[Unit]' 'After=multi-user.target' '[Service]' 'Type=oneshot' \
-            "ExecStart=/bin/sh -c 'systemctl --failed --no-legend >/dev/ttyS0; ls /efi/EFI >/dev/null && findmnt -n -t vfat /efi >/dev/ttyS0 && echo SEALED_BOOT_OK >/dev/ttyS0'" | base64 -w0)"
+            "ExecStartPre=-/bin/sh -c 'systemctl --failed --no-legend --plain >/dev/ttyS0'" "ExecStart=/bin/sh -c '! systemctl --failed --no-legend --plain | grep -q . && ls /efi/EFI >/dev/null && findmnt -n -t vfat /efi >/dev/ttyS0 && echo SEALED_BOOT_OK >/dev/ttyS0'" | base64 -w0)"
           dropin="$(printf '%s\n' '[Unit]' 'Wants=boot-ok.service' | base64 -w0)"
           cp /usr/share/OVMF/OVMF_VARS_4M.fd "$RUNNER_TEMP/vars.fd"
           log="$RUNNER_TEMP/serial.log"; : > "$log"
@@ -275,7 +275,7 @@ jobs:
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache
 
       - name: Generate SBOM
-        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         env:
           SYFT_FILE_METADATA_SELECTION: none
         with:
@@ -309,7 +309,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sbom
           path: sbom.spdx.json
@@ -330,10 +330,10 @@ jobs:
     env:
       DIGEST: ${{ needs.seal.outputs.digest }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab 
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           cosign-release: "v3.1.4"
 
@@ -357,7 +357,7 @@ jobs:
           cosign verify --new-bundle-format=false --key cosign.pub "${IMAGE}@${DIGEST}" >/dev/null
 
       - name: Attest provenance
-        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-name: ${{ env.IMAGE }}
           subject-digest: ${{ env.DIGEST }}
@@ -367,14 +367,14 @@ jobs:
       - name: Download SBOM
         if: needs.sbom.result == 'success'
         continue-on-error: true
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: sbom
 
       - name: Attest SBOM
         if: needs.sbom.result == 'success'
         continue-on-error: true
-        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-name: ${{ env.IMAGE }}
           subject-digest: ${{ env.DIGEST }}

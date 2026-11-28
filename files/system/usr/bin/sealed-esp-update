@@ -64,6 +64,11 @@ if (( SHIM_APPLY )); then
   check_shim_ca "$shim/BOOT/BOOTX64.EFI" || exit 1
 fi
 
+sd_version() {
+  grep -ao '#### LoaderInfo: systemd-boot [^#]* ####' "$1" |
+    head -n1 | sed 's/.*systemd-boot //; s/ ####//' || true
+}
+
 changed=0
 sync_file() {
   local src="$1" dst="$ESP/EFI/$2" apply="${3:-$APPLY}"
@@ -71,6 +76,16 @@ sync_file() {
   if [[ -f "$dst" ]] && cmp -s "$src" "$dst"; then
     echo "invariato:  EFI/$2"
     return 0
+  fi
+  if [[ "$src" == "$sdboot" && -f "$dst" ]]; then
+    local new old
+    new="$(sd_version "$src")"
+    old="$(sd_version "$dst")"
+    if [[ -n "$new" && -n "$old" && "$new" != "$old" &&
+          "$(printf '%s\n' "$new" "$old" | sort -V | tail -n1)" == "$old" ]]; then
+      echo "mantenuto:  EFI/$2 (ESP $old, immagine $new: niente downgrade)"
+      return 0
+    fi
   fi
   if (( apply )); then
     if [[ -f "$dst" ]]; then cp -f "$dst" "$dst.bak"; fi
