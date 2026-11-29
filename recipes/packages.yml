@@ -133,7 +133,7 @@ install:
     - fzf
     - ripgrep
     - ugrep
-    - micro
+    # - micro
     - git-core
     - which
     - curl
