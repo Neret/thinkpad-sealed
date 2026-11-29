@@ -22,11 +22,18 @@ if (( $+commands[eza] )); then
     alias ll='eza -l --icons=auto --git --group-directories-first'
     alias la='eza -la --icons=auto --git --group-directories-first'
 
-    function lt() {
-        local level="${1:-1}"
-        eza --tree --level="$level" --icons=auto
+   function lt() {
+        local level=1
+        local -a args=()
+        for arg in "$@"; do
+            if [[ "$arg" =~ ^[0-9]+$ ]] && [[ "$level" -eq 1 ]]; then
+                level="$arg"
+            else
+                args+=("$arg")
+            fi
+        done
+        eza --tree --level="$level" --icons=auto "${args[@]}"
     }
-
 
     function l.() {
         local -a entries=( .*(N) )
