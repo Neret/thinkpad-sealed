@@ -1,3 +1,3 @@
-if (( $+commands[mise] )); then
-    eval "$(mise activate zsh --shims)"
-fi
+#if (( $+commands[mise] )); then
+#    eval "$(mise activate zsh --shims)"
+#fi

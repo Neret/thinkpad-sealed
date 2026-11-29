@@ -1,15 +1,12 @@
 [ -f /etc/bashrc ] && . /etc/bashrc
 
-if command -v micro >/dev/null 2>&1; then
-    export EDITOR=micro
-else
-    export EDITOR=nano
-fi
-export VISUAL="$EDITOR"
+export EDITOR=nano
+export VISUAL=nano
 
 if command -v podman >/dev/null 2>&1 && [ -n "$XDG_RUNTIME_DIR" ]; then
     export DOCKER_HOST="unix://$XDG_RUNTIME_DIR/podman/podman.sock"
 fi
+export OLLAMA_API_BASE='http://127.0.0.1:11434'
 
 [[ $- != *i* ]] && return
 
@@ -19,8 +16,11 @@ if command -v eza >/dev/null 2>&1; then
     alias ls='eza --icons=auto --group-directories-first'
     alias ll='eza -l --icons=auto --git --group-directories-first'
     alias la='eza -la --icons=auto --git --group-directories-first'
-    alias lt='eza --tree --level=2 --icons=auto'
-    alias l1='eza -1'
+
+    function lt() {
+        local level="${1:-1}"
+        eza --tree --level="$level" --icons=auto
+    }
 
     l.() {
         local -a entries
@@ -58,7 +58,7 @@ fi
 
 if command -v zoxide >/dev/null 2>&1; then eval "$(zoxide init bash)"; fi
 if command -v fzf >/dev/null 2>&1; then eval "$(fzf --bash)"; fi
-if command -v mise >/dev/null 2>&1; then eval "$(mise activate bash)"; fi
+#if command -v mise >/dev/null 2>&1; then eval "$(mise activate bash)"; fi
 
 if command -v starship >/dev/null 2>&1; then
     eval "$(starship init bash)"

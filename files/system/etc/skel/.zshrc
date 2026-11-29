@@ -21,8 +21,12 @@ if (( $+commands[eza] )); then
     alias ls='eza --icons=auto --group-directories-first'
     alias ll='eza -l --icons=auto --git --group-directories-first'
     alias la='eza -la --icons=auto --git --group-directories-first'
-    alias lt='eza --tree --level=2 --icons=auto'
-    alias l1='eza -1'
+
+    function lt() {
+        local level="${1:-1}"
+        eza --tree --level="$level" --icons=auto
+    }
+
 
     function l.() {
         local -a entries=( .*(N) )
@@ -51,9 +55,30 @@ fi
 (( $+commands[rg] )) && alias rgh='rg --smart-case --hidden --glob "!.git"'
 (( $+commands[xdg-open] )) && alias open='xdg-open >/dev/null'
 
+apue() {
+    if (( $# != 1 )); then
+        print -u2 'uso: apue <file.c>'
+        return 2
+    fi
+
+    local src="$1"
+    local out="${src%.c}"
+
+    gcc -ansi \
+        -I"$HOME/Progetti/apue.3e/include" \
+        -Wall \
+        -DLINUX \
+        -D_GNU_SOURCE \
+        "$src" \
+        -o "$out" \
+        -L"$HOME/Progetti/apue.3e/lib" \
+        -lapue \
+        -pthread
+}
+
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 (( $+commands[fzf] )) && source <(fzf --zsh)
-(( $+commands[mise] )) && eval "$(mise activate zsh)"
+#(( $+commands[mise] )) && eval "$(mise activate zsh)"
 
 if (( $+commands[starship] )); then
     eval "$(starship init zsh)"

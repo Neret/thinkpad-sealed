@@ -1,116 +1,130 @@
 # ==============================================================================
-# STARSHIP CONFIGURATION - Definitivo & Corretto
+# STARSHIP - sobrio ed elegante (Nerd Font)
+# Un accento (percorso), il resto in grigio. Segue la palette del terminale.
 # ==============================================================================
+
+"$schema" = 'https://starship.rs/config-schema.json'
 
 add_newline = true
 command_timeout = 500
 
 format = """
-$os\
-[](fg:#1e1e2e bg:#313244)\
-[$directory](bg:#313244 fg:#cdd6f4 bold)\
-[](fg:#313244 bg:#1e1e2e)\
-[$git_branch$git_status](bg:#1e1e2e fg:#f9e2af)\
-[$c$cpp$rust$golang$java$nodejs$python$docker_context](bg:#1e1e2e)\
+${custom.host}\
+$container\
+$directory\
+$git_branch\
+$git_status\
+$fill\
+$nodejs$python$rust$golang$java$c$cpp$docker_context\
 $cmd_duration\
-[](fg:#1e1e2e bg:#11111b)\
-\n$character"""
+$line_break\
+$character"""
+
+continuation_prompt = "[∙](bright-black) "
 
 # ------------------------------------------------------------------------------
-# Operating System (Pinguino Linux)
+# Contesto: host (grigio, quasi invisibile) o container (accento giallo)
 # ------------------------------------------------------------------------------
-[os]
-disabled = false
-style = "bg:#1e1e2e fg:#89b4fa"
-format = "[ $symbol ]($style)"
+[custom.host]
+command = "echo 󰌢"
+when = '[ ! -f /run/.containerenv ] && [ -z "$CONTAINER_ID" ]'
+format = "[$output]($style) "
+style = "bright-black"
 
-[os.symbols]
-Linux = ""
+[container]
+format = "[⬢]($style) "
+style = "yellow"
 
 # ------------------------------------------------------------------------------
-# Directory & Path
+# Percorso: l'unico elemento in evidenza
 # ------------------------------------------------------------------------------
 [directory]
-format = "[ $path ]($style)"
-truncation_length = 3
+format = "[$path]($style)[$read_only]($read_only_style) "
+style = "bold cyan"
+read_only = " 󰌾"
+read_only_style = "bright-black"
+truncation_length = 4
 truncation_symbol = "…/"
-style = "bg:#313244 fg:#cdd6f4"
+truncate_to_repo = false
 
 # ------------------------------------------------------------------------------
-# Git Integration
+# Git: discreto, un solo colore di stato
 # ------------------------------------------------------------------------------
 [git_branch]
-symbol = "  "
-format = "[$symbol$branch]($style)"
-style = "bg:#1e1e2e fg:#f9e2af bold"
+symbol = ""
+format = "[$symbol $branch]($style) "
+style = "bright-black"
 
 [git_status]
-format = '([\[$all_status$ahead_behind\]]($style))'
-style = "bg:#1e1e2e fg:#f38ba8"
-conflicted = "󰞇 "
+format = '([$all_status$ahead_behind]($style) )'
+style = "yellow"
+conflicted = "=${count}"
 ahead = "⇡${count}"
 behind = "⇣${count}"
-diverged = "⇕⇡${ahead}⇣${behind}"
-up_to_date = ""
+diverged = "⇕"
 untracked = "?${count}"
+stashed = "≡"
 modified = "!${count}"
 staged = "+${count}"
 renamed = "»${count}"
 deleted = "✘${count}"
+up_to_date = ""
 
 # ------------------------------------------------------------------------------
-# Linguaggi & Container (Appaiono solo se rilevati nel contesto)
+# Destra: tutto in grigio tenue
 # ------------------------------------------------------------------------------
+[fill]
+symbol = " "
+
 [nodejs]
-symbol = " 󰎙 "
-format = "[$symbol($version)]($style)"
-style = "bg:#1e1e2e fg:#a6e3a1"
+symbol = ""
+format = "[$symbol $version]($style) "
+style = "bright-black"
 
 [python]
-symbol = "  "
-format = "[$symbol($version)]($style)"
-style = "bg:#1e1e2e fg:#f9e2af"
+symbol = ""
+format = "[$symbol $version]($style) "
+style = "bright-black"
 
 [rust]
-symbol = " 󱘗 "
-format = "[$symbol($version)]($style)"
-style = "bg:#1e1e2e fg:#fab387"
+symbol = ""
+format = "[$symbol $version]($style) "
+style = "bright-black"
 
 [golang]
-symbol = " 󰟓 "
-format = "[$symbol($version)]($style)"
-style = "bg:#1e1e2e fg:#89dceb"
+symbol = ""
+format = "[$symbol $version]($style) "
+style = "bright-black"
 
 [java]
-symbol = " 󰬷 "
-format = "[$symbol($version)]($style)"
-style = "bg:#1e1e2e fg:#eba0ac"
+symbol = ""
+format = "[$symbol $version]($style) "
+style = "bright-black"
 
 [c]
-symbol = " 󰙱 "
-format = "[$symbol($version(-$name))]($style)"
-style = "bg:#1e1e2e fg:#89b4fa"
+symbol = ""
+format = "[$symbol $version]($style) "
+style = "bright-black"
 
 [cpp]
-symbol = " 󰙲 "
-format = "[$symbol($version(-$name))]($style)"
-style = "bg:#1e1e2e fg:#89b4fa"
+symbol = ""
+format = "[$symbol $version]($style) "
+style = "bright-black"
 
 [docker_context]
-symbol = " 󰡨 "
-format = "[$symbol $context]($style)"
-style = "bg:#1e1e2e fg:#74c7ec"
-disabled = false
+symbol = ""
+format = "[$symbol $context]($style) "
+style = "bright-black"
 
-# ------------------------------------------------------------------------------
-# Metriche di Esecuzione
-# ------------------------------------------------------------------------------
 [cmd_duration]
-min_time = 1000
-format = "[ took $duration ]($style)"
-style = "fg:#fab387 italic"
+min_time = 2000
+format = "[$duration]($style)"
+style = "bright-black"
 
+# ------------------------------------------------------------------------------
+# Prompt
+# ------------------------------------------------------------------------------
 [character]
-success_symbol = "[❯](bold #89b4fa)"
-error_symbol = "[❯](bold #f38ba8)"
-vimcmd_symbol = "[❮](bold #a6e3a1)"
+success_symbol = "[❯](bold cyan)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold cyan)"
