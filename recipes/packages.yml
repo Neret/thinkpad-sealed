@@ -48,6 +48,8 @@ install:
     - ntfs-3g
     - udftools
     - xfsprogs
+    - steam-devices
+    - gamemode
 
     # ---------------------------------------------------------
     # Networking
