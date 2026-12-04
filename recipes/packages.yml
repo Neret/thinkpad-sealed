@@ -50,6 +50,7 @@ install:
     - xfsprogs
     - steam-devices
     - gamemode
+    - dbus
 
     # ---------------------------------------------------------
     # Networking
