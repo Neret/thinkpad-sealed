@@ -64,7 +64,7 @@ install:
     - bluez
     - firewalld
     - systemd-resolved
-    - btop
+    # - btop
     - strace
     - lsof
     - bind-utils
