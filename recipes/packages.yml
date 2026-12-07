@@ -193,7 +193,7 @@ install:
     - podman
     - fuse-overlayfs
     - toolbox
-    - distrobox
+    # - distrobox
     # - buildah
     # - crane
     # - yq
