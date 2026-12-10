@@ -11,7 +11,7 @@ configurations:
       - com.github.tchx84.Flatseal
       - org.gnome.Extensions
       - de.haeckerfelix.Fragments
-      - io.github.flattool.Warehouse
+      # - io.github.flattool.Warehouse
       - io.missioncenter.MissionCenter
       - org.gnome.baobab
       - org.gnome.Calculator

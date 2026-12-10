@@ -3,4 +3,4 @@
 *.p12
 *.priv
 secureboot/
-
+.continue/
