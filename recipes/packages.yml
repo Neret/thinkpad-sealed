@@ -65,7 +65,7 @@ install:
     - firewalld
     - systemd-resolved
     # - btop
-    - strace
+    # - strace
     - lsof
     - bind-utils
     - chrony
@@ -149,6 +149,7 @@ install:
     - rsync
     - bash-completion
     - unzip
+    - fastfetch
     # - gcc
     # - make
     # - gdb
