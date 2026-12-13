@@ -18,9 +18,6 @@ RUN if rpm -q bootupd >/dev/null 2>&1; then \
       dnf remove -y bootupd; \
     fi
 
-RUN pkgs="$(rpm -qa 'grub2*' os-prober)" && \
-    if [ -n "$pkgs" ]; then rpm -e $pkgs; fi
-
 RUN if rpm -q dnf5 >/dev/null 2>&1; then \
       dnf remove -y --setopt=protected_packages= dnf5; \
     fi
