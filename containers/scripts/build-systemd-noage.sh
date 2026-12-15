@@ -53,7 +53,14 @@ dnf download --source --destdir "$work/srpm" --enable-repo='*-source' "systemd-$
 srpm="$(find "$work/srpm" -name 'systemd-*.src.rpm' | head -n1)"
 [[ -n "$srpm" ]] || die "SRPM non scaricato"
 
-rpm -ivh --define "_topdir $topdir" "$srpm"
+# _topdir e dist devono valere anche per dnf builddep (che legge lo spec con le macro
+# predefinite e non trova i file inclusi, es. triggers.systemd).
+cat > "$HOME/.rpmmacros" <<EOF
+%_topdir $topdir
+%dist ${newdist}
+EOF
+
+rpm -ivh "$srpm"
 spec="$topdir/SPECS/systemd.spec"
 [[ -f "$spec" ]] || die "systemd.spec non trovato dopo l'installazione dell'SRPM"
 
