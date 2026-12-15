@@ -29,6 +29,29 @@ die() { printf 'ERRORE: %s\n' "$*" >&2; exit 1; }
 
 mkdir -p "$work" "$out"
 
+# Se il revert non si applica, stampa quanto serve per capire perche' (file .rej,
+# patch di Fedora che toccano gli stessi file, stato attuale del codice).
+diagnose() {
+  set +e
+  echo "================ DIAGNOSTICA REVERT ================"
+  echo "--- file .rej:"
+  find "$topdir/BUILD" -name '*.rej' | while IFS= read -r f; do
+    echo "##### $f"; cat "$f"
+  done
+  echo "--- patch di Fedora che toccano i file in errore (prime 40 righe):"
+  find "$topdir/SOURCES" -name '*.patch' ! -name noage.patch \
+      -exec grep -lE 'src/home/homectl\.c|src/basic/time-util\.h' {} + \
+    | while IFS= read -r p; do echo "##### $p"; head -n 40 "$p"; done
+  echo "--- stato attuale di homectl.c e time-util.h:"
+  find "$topdir/BUILD" \( -path '*src/home/homectl.c' -o -path '*src/basic/time-util.h' \) \
+    | while IFS= read -r f; do
+        echo "##### $f"
+        grep -n -i -B2 -A2 'birth' "$f"
+        grep -n -E 'getopt_long|OPTION|parse_argv' "$f" | head -n 20
+      done
+  echo "====================================================="
+}
+
 evr="$(rpm --root "$root" -q --qf '%{VERSION}-%{RELEASE}' systemd)" \
   || die "systemd non risulta installato in $root"
 [[ -n "$evr" ]] || die "versione di systemd non determinata"
@@ -88,6 +111,13 @@ if sed -n "${line}p" "$spec" | grep -q '\\$'; then
   die "la riga %autosetup continua su piu' righe: adattare lo script"
 fi
 sed -i "${line}a patch -R -p1 --no-backup-if-mismatch < %{SOURCE9000}" "$spec"
+
+# Prova del solo %prep (estrae i sorgenti, applica le patch di Fedora e il revert):
+# se fallisce lo si vede subito, senza scaricare le dipendenze di build.
+if ! rpmbuild -bp --nodeps "$spec"; then
+  diagnose
+  die "il revert di birthDate non si applica ai sorgenti di questa versione (vedi diagnostica sopra)"
+fi
 
 dnf builddep -y --setopt=install_weak_deps=False "$spec"
 
