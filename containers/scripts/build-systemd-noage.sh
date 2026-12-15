@@ -68,7 +68,7 @@ mapfile -t names < <(
 (( ${#names[@]} > 0 )) || die "nessun pacchetto dell'SRPM systemd trovato in $root"
 printf 'pacchetti da sostituire: %s\n' "${names[*]}"
 
-dnf install -y --setopt=install_weak_deps=False rpm-build dnf5-plugins patch curl git-core
+dnf install -y --setopt=install_weak_deps=False rpm-build dnf5-plugins patch curl git-core python3
 
 # SRPM esatto dell'immagine. Se i repo hanno gia' una versione piu' nuova, la base e' vecchia.
 dnf download --source --destdir "$work/srpm" --enable-repo='*-source' "systemd-${evr}" \
@@ -101,16 +101,116 @@ fi
 grep -q birthDate "$work/noage.patch" || die "la patch scaricata non menziona birthDate: commit sbagliato?"
 cp "$work/noage.patch" "$topdir/SOURCES/noage.patch"
 
-# Inietta nello spec: Source9000 e il revert subito dopo %autosetup/%setup.
+# Script che applica il revert ai sorgenti di Fedora. In systemd 262.x homectl.c usa il
+# nuovo parser OPTION_*: gli hunk del commit non si applicano, quindi quel file si tratta
+# a parte (si toglie solo il caso --birth-date). Tutto il resto resta con patch -R
+# rigoroso: un hunk rifiutato = build fallita. Alla fine cerca tracce residue.
+cat > "$topdir/SOURCES/noage-apply.py" <<'PYEOF'
+#!/usr/bin/env python3
+"""Rovescia il commit che ha aggiunto birthDate ai sorgenti di Fedora.
+
+Uso, dalla radice dei sorgenti:  python3 -I noage-apply.py <commit.diff>
+"""
+import pathlib
+import re
+import subprocess
+import sys
+
+HOMECTL = "src/home/homectl.c"
+RESIDUE = re.compile(r"birth[-_ ]?date", re.IGNORECASE)
+RESIDUE_DIRS = ("src", "man", "test", "docs", "shell-completion", "units")
+
+
+def die(msg):
+    print(f"ERRORE: {msg}", file=sys.stderr)
+    sys.exit(1)
+
+
+def revert_diff(diff_path):
+    diff = pathlib.Path(diff_path).read_text(encoding="utf-8")
+    blocks = re.split(r"(?m)^(?=diff --git )", diff)
+    files = [b for b in blocks if b.startswith("diff --git ")]
+    keep = [b for b in files if not b.startswith(f"diff --git a/{HOMECTL} ")]
+    if len(keep) != len(files) - 1:
+        die(f"{HOMECTL} non compare esattamente una volta nel diff")
+    res = subprocess.run(
+        ["patch", "-R", "-p1", "-F3", "--no-backup-if-mismatch"],
+        input="".join(keep), text=True, check=False)
+    if res.returncode != 0:
+        die("il revert non si applica pulito (hunk rifiutati sopra)")
+
+
+def drop_homectl_option():
+    path = pathlib.Path(HOMECTL)
+    lines = path.read_text(encoding="utf-8").split("\n")
+    starts = [i for i, l in enumerate(lines) if '"birth-date"' in l]
+    if len(starts) != 1:
+        die(f'{HOMECTL}: attesa una sola occorrenza di "birth-date", trovate {len(starts)}')
+    s = starts[0]
+    if not lines[s].lstrip().startswith("OPTION"):
+        die(f"{HOMECTL}: la riga {s + 1} non e' l'inizio di un caso OPTION_*")
+    indent = len(lines[s]) - len(lines[s].lstrip())
+    e = next((i for i in range(s + 1, len(lines))
+              if lines[i].strip() == "break;"
+              and len(lines[i]) - len(lines[i].lstrip()) == indent + 8), None)
+    if e is None:
+        die(f"{HOMECTL}: fine del caso --birth-date non trovata")
+    block = lines[s:e + 1]
+    if not any("birthDate" in l for l in block):
+        die(f"{HOMECTL}: il blocco individuato non tocca birthDate, non lo rimuovo")
+    if any(re.match(r"\s*OPTION", l) for l in block[1:]):
+        die(f"{HOMECTL}: il blocco individuato contiene altre opzioni, non lo rimuovo")
+    end = e + 1
+    if end < len(lines) and not lines[end].strip():
+        end += 1
+    del lines[s:end]
+    path.write_text("\n".join(lines), encoding="utf-8")
+    print(f"{HOMECTL}: rimosso il caso --birth-date ({e - s + 1} righe)")
+
+
+def check_residue():
+    hits = []
+    for d in RESIDUE_DIRS:
+        root = pathlib.Path(d)
+        if not root.is_dir():
+            continue
+        for f in sorted(root.rglob("*")):
+            if not f.is_file() or f.is_symlink():
+                continue
+            try:
+                text = f.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+            for n, line in enumerate(text.split("\n"), 1):
+                if RESIDUE.search(line):
+                    hits.append(f"{f}:{n}: {line.strip()}")
+    if hits:
+        print("\n".join(hits[:40]), file=sys.stderr)
+        die(f"restano {len(hits)} riferimenti a birth date nei sorgenti")
+
+
+def main():
+    if len(sys.argv) != 2:
+        die("uso: noage-apply.py <commit.diff>")
+    revert_diff(sys.argv[1])
+    drop_homectl_option()
+    check_residue()
+    print("OK: birthDate rimosso dai sorgenti")
+
+
+main()
+PYEOF
+
+# Inietta nello spec: Source9000/9001 e l'esecuzione subito dopo %autosetup/%setup.
 grep -qE '^Source[0-9]*:' "$spec" || die "nessuna riga Source nello spec"
-sed -i '0,/^Source[0-9]*:/s//Source9000:       noage.patch\n&/' "$spec"
+sed -i '0,/^Source[0-9]*:/s//Source9000:       noage.patch\nSource9001:       noage-apply.py\n&/' "$spec"
 
 line="$(grep -nE '^%(autosetup|setup)( |$)' "$spec" | head -n1 | cut -d: -f1 || true)"
 [[ -n "$line" ]] || die "%autosetup/%setup non trovato nello spec"
 if sed -n "${line}p" "$spec" | grep -q '\\$'; then
   die "la riga %autosetup continua su piu' righe: adattare lo script"
 fi
-sed -i "${line}a patch -R -p1 --no-backup-if-mismatch < %{SOURCE9000}" "$spec"
+sed -i "${line}a python3 -I %{SOURCE9001} %{SOURCE9000}" "$spec"
 
 # Prova del solo %prep (estrae i sorgenti, applica le patch di Fedora e il revert):
 # se fallisce lo si vede subito, senza scaricare le dipendenze di build.
@@ -125,12 +225,6 @@ rpmbuild -bb --nocheck \
   --define "_topdir $topdir" \
   --define "dist ${newdist}" \
   "$spec"
-
-# Controllo sui sorgenti effettivamente compilati.
-if grep -rIlq birthDate "$topdir/BUILD"; then
-  grep -rIl birthDate "$topdir/BUILD" | head -n 20 >&2
-  die "birthDate e' ancora presente nei sorgenti compilati: il revert non basta su questa versione"
-fi
 
 # Raccoglie solo gli RPM dei pacchetti realmente installati nell'immagine.
 declare -A want=() got=()

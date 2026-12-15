@@ -21,6 +21,8 @@ done
 
 hits="$(
   rpm -ql "${pkgs[@]}" | sort -u | while IFS= read -r f; do
+    # NEWS e simili (documentazione) possono citare birthDate nelle note di rilascio.
+    case "$f" in /usr/share/doc/*|/usr/share/licenses/*) continue ;; esac
     if [[ -f "$f" && ! -L "$f" ]]; then printf '%s\0' "$f"; fi
   done | xargs -0 -r grep -alF birthDate || true
 )"
