@@ -55,6 +55,7 @@ srpm="$(find "$work/srpm" -name 'systemd-*.src.rpm' | head -n1)"
 
 # _topdir e dist devono valere anche per dnf builddep (che legge lo spec con le macro
 # predefinite e non trova i file inclusi, es. triggers.systemd).
+mkdir -p "$HOME"
 cat > "$HOME/.rpmmacros" <<EOF
 %_topdir $topdir
 %dist ${newdist}
