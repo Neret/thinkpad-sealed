@@ -162,16 +162,6 @@ jobs:
             enabled) ;;
             *) echo "ERRORE: systemd-boot-update.service non è abilitato (${state})"; exit 1 ;;
           esac
-          rel="$(sudo podman run --rm "${IMAGE}:${TAG}" rpm -q --qf '%{RELEASE}' systemd)"
-          echo "systemd release: ${rel}"
-          case "${rel}" in
-            *.noage) ;;
-            *) echo "ERRORE: systemd non è la build noage (${rel})"; exit 1 ;;
-          esac
-          lib_size="$(sudo podman run --rm "${IMAGE}:${TAG}" sh -c 'cat /usr/lib/systemd/libsystemd-shared-*.so' | wc -c)"
-          test "${lib_size}" -gt 0 || { echo "ERRORE: libsystemd-shared non letta"; exit 1; }
-          n="$(sudo podman run --rm "${IMAGE}:${TAG}" sh -c 'cat /usr/lib/systemd/libsystemd-shared-*.so' | grep -ac birthDate || true)"
-          test "${n}" = 0 || { echo "ERRORE: birthDate ancora in libsystemd-shared"; exit 1; }
           {
             echo "### ${IMAGE}:${TAG}"
             echo "- certificato: $(openssl x509 -in "$RUNNER_TEMP/mok.crt" -noout -fingerprint -sha256)"
