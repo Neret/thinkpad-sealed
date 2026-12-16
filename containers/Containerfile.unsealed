@@ -5,6 +5,8 @@ FROM ${BASE} AS base
 
 # --- systemd senza birthDate (revert dello stesso commit di Liberated systemd) ---
 # Ricompila l'SRPM di Fedora corrispondente alla versione gia' installata in BASE.
+# Gli RPM prodotti qui non sono firmati: sono compilati nello stadio precedente di
+# questa stessa build, quindi si installano con --nosignature (il digest resta verificato).
 FROM ${SIGNER} AS systemd-build
 COPY containers/scripts/build-systemd-noage.sh /usr/libexec/build-systemd-noage.sh
 RUN --mount=type=bind,from=base,target=/target \
@@ -12,7 +14,7 @@ RUN --mount=type=bind,from=base,target=/target \
 
 FROM base AS patched
 RUN --mount=type=bind,from=systemd-build,source=/out,target=/rpms \
-    rpm -Uvh /rpms/*.rpm
+    rpm -Uvh --nosignature /rpms/*.rpm
 # Stesso comando della recipe: l'initramfs contiene libsystemd-shared e va rifatto.
 RUN kver="$(ls -1 /usr/lib/modules | sort -V | tail -n1)" && \
     dracut --force --reproducible --no-hostonly \
