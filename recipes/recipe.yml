@@ -23,8 +23,6 @@ modules:
     snippets:
       - useradd -D -s /usr/bin/zsh
       - ln -sf /usr/lib/systemd/system/graphical.target /etc/systemd/system/default.target
-      - chmod 0644 /usr/share/polkit-1/actions/com.bitwarden.Bitwarden.policy
-      - chown root:root /usr/share/polkit-1/actions/com.bitwarden.Bitwarden.policy
       - mkdir -p /efi
       - chmod 0755 /usr/bin/sealed-esp-update
       - 'authselect enable-feature with-fingerprint || echo "WARN - authselect non configurato, fprintd non attivo in PAM"'
