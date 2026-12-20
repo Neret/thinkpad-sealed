@@ -30,7 +30,7 @@ configurations:
       - org.gnome.World.PikaBackup
       - org.mozilla.firefox
       - org.localsend.localsend_app
-      - com.bitwarden.desktop
+      # - com.bitwarden.desktop
       # - org.gnome.Boxes
       # - com.github.wwmm.easyeffects
       # - com.github.jeromerobert.pdfarranger
