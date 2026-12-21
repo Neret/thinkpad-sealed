@@ -79,3 +79,11 @@ if ! zed_out="$(HOME="$tmp" /usr/bin/zed --version 2>/dev/null)" || [[ "$zed_out
   echo "::warning::zed --version non verificabile in build, controllo solo l'eseguibile"
   test -x /usr/lib/zed.app/libexec/zed-editor
 fi
+
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+  gtk-update-icon-cache -f -t /usr/share/icons/hicolor
+else
+  echo "::warning::gtk-update-icon-cache assente: elimino la cache di hicolor"
+  rm -f /usr/share/icons/hicolor/icon-theme.cache
+fi
+update-desktop-database /usr/share/applications 2>/dev/null || true
