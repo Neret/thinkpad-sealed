@@ -115,6 +115,7 @@ install:
     - iwlwifi-mvm-firmware
     - mesa-dri-drivers
     - mesa-vulkan-drivers
+    - vulkan-loader
 
 
     # Flatpak applications are installed separately by flatpaks.yml

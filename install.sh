@@ -306,6 +306,7 @@ podman run --rm --privileged --pid=host --security-opt label=disable \
   -e TEMP=/var/tmp \
   -e TMP=/var/tmp \
   -e CONTAINER_TMPDIR=/var/tmp \
+  -e TARGET_IMGREF="${repo}:sealed" \
   -v "$MNT":/target \
   "$IMAGE" \
   bash -ec '
@@ -318,7 +319,7 @@ podman run --rm --privileged --pid=host --security-opt label=disable \
 
     bootc install to-filesystem \
       --composefs-backend \
-      --target-imgref ghcr.io/neret/fedora-bootc-sealed-os:sealed \
+      --target-imgref "$TARGET_IMGREF" \
       --bootloader systemd \
       --root-mount-spec="" \
       --skip-finalize \

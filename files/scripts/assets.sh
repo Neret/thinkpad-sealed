@@ -1,25 +1,81 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-
 #sed -i "s/grep -q runc/grep -q 'name: runc'/" /usr/bin/distrobox-create
 #if ! grep -q "grep -q 'name: runc'" /usr/bin/distrobox-create; then
 #  echo "::warning::patch distrobox-create non applicata (script cambiato a monte?)"
 #  grep -n runc /usr/bin/distrobox-create || true
 #fi
 
+# Aggiornamento MANUALE: cambia versione E sha256 insieme (sha dal file .sha256
+# della release o calcolato con sha256sum sul tarball scaricato).
 STARSHIP_VER="1.28.0"
 STARSHIP_SHA256="fbb1a6b10f148b0cc7a174601430d0f29b80df2a115f2ab2cfc3b1c744df0e04"
+
+ZED_VER="1.33.0"
+ZED_SHA256="6faf1458d6b77315b9db8d1e5d2ce8d38bf0b0ed31b70d546abc040760da3eba"
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
-curl -fsSL --proto '=https' --tlsv1.2 \
+# Scarica via HTTPS/TLS 1.3 e verifica lo SHA256: fetch_verify <url> <sha256> <file>
+fetch_verify() {
+  local url="$1" sha="$2" out="$3"
+  curl -fsSL \
+    --proto '=https' --proto-redir '=https' --tlsv1.3 \
+    --retry 3 --retry-delay 2 --retry-connrefused \
+    --connect-timeout 15 --max-time 300 \
+    "$url" -o "$out"
+  printf '%s  %s\n' "$sha" "$out" | sha256sum -c -
+}
+
+# ---------- Starship ----------
+fetch_verify \
   "https://github.com/starship/starship/releases/download/v${STARSHIP_VER}/starship-x86_64-unknown-linux-musl.tar.gz" \
-  -o "$tmp/starship.tar.gz"
-printf '%s  %s\n' "$STARSHIP_SHA256" "$tmp/starship.tar.gz" | sha256sum -c -
+  "$STARSHIP_SHA256" "$tmp/starship.tar.gz"
 
-tar -xzf "$tmp/starship.tar.gz" -C "$tmp" starship
-
+tar -xzf "$tmp/starship.tar.gz" -C "$tmp" --no-same-owner starship
 install -m 0755 "$tmp/starship" /usr/bin/starship
 [[ "$(/usr/bin/starship --version)" == *"$STARSHIP_VER"* ]]
+
+# ---------- Zed ----------
+fetch_verify \
+  "https://github.com/zed-industries/zed/releases/download/v${ZED_VER}/zed-linux-x86_64.tar.gz" \
+  "$ZED_SHA256" "$tmp/zed.tar.gz"
+
+tar -xzf "$tmp/zed.tar.gz" -C "$tmp" --no-same-owner
+[[ -x "$tmp/zed.app/libexec/zed-editor" ]] \
+  || { echo "::error::zed.app/libexec/zed-editor mancante nel tarball"; exit 1; }
+
+# /usr/lib e non /opt: su immagini ostree/bootc /opt e' un link a /var/opt
+rm -rf /usr/lib/zed.app
+cp -a "$tmp/zed.app" /usr/lib/zed.app
+
+# Wrapper al posto del symlink: disattiva l'updater interno (/usr e' in sola lettura)
+cat > /usr/bin/zed <<'WRAP'
+#!/bin/sh
+export ZED_UPDATE_EXPLANATION="Gestito dall'immagine: aggiorna con bootc"
+exec /usr/lib/zed.app/bin/zed "$@"
+WRAP
+chmod 0755 /usr/bin/zed
+
+# desktop file e icone (il nome del .desktop puo' variare)
+if [[ -d /usr/lib/zed.app/share ]]; then
+  cp -a /usr/lib/zed.app/share/. /usr/share/
+fi
+compgen -G "/usr/share/applications/*[zZ]ed*.desktop" >/dev/null \
+  || echo "::warning::nessun desktop file di Zed trovato in /usr/share/applications"
+
+# librerie dinamiche mancanti: in un'immagine immutabile e' un errore
+missing="$(ldd /usr/lib/zed.app/libexec/zed-editor 2>&1 | grep 'not found' || true)"
+if [[ -n "$missing" ]]; then
+  echo "::error::librerie mancanti per Zed:"
+  echo "$missing"
+  exit 1
+fi
+
+# --version puo' richiedere display/HOME in build: fallback a un test di eseguibilita'
+if ! zed_out="$(HOME="$tmp" /usr/bin/zed --version 2>/dev/null)" || [[ "$zed_out" != *"$ZED_VER"* ]]; then
+  echo "::warning::zed --version non verificabile in build, controllo solo l'eseguibile"
+  test -x /usr/lib/zed.app/libexec/zed-editor
+fi
