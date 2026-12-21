@@ -10,7 +10,7 @@ set -euo pipefail
 # Aggiornamento MANUALE: cambia versione E sha256 insieme (sha dal file .sha256
 # della release o calcolato con sha256sum sul tarball scaricato).
 STARSHIP_VER="1.28.0"
-STARSHIP_SHA256="fbb1a6b10f148b0cc7a174601430d0f29b80df2a115f2ab2cfc3b1c744df0e04"
+STARSHIP_SHA256="e37c84a07c3ed34da273934c2474380ddac1f1c67a6593051e8a938b04e3e168"
 
 ZED_VER="1.33.0"
 ZED_SHA256="6faf1458d6b77315b9db8d1e5d2ce8d38bf0b0ed31b70d546abc040760da3eba"
