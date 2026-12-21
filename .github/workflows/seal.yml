@@ -352,9 +352,13 @@ jobs:
           COSIGN_PASSWORD: ""
         run: |
           set -euo pipefail
+          # firma legacy (.sig): letta da bootc/podman tramite policy.json
           cosign sign --yes --new-bundle-format=false --use-signing-config=false \
             --key env://COSIGN_PRIVATE_KEY "${IMAGE}@${DIGEST}"
           cosign verify --new-bundle-format=false --key cosign.pub "${IMAGE}@${DIGEST}" >/dev/null
+          # firma nel formato nuovo (bundle), per i verificatori recenti
+          cosign sign --yes --key env://COSIGN_PRIVATE_KEY "${IMAGE}@${DIGEST}"
+          cosign verify --key cosign.pub "${IMAGE}@${DIGEST}" >/dev/null
 
       - name: Attest provenance
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2

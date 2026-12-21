@@ -222,3 +222,9 @@ install:
     # - rclone
     # - syncthing
     # - timeshift
+
+# Bootloader BIOS inutile su UEFI (il resto di grub2 serve a shim-x64)
+remove:
+  packages:
+    - grub2-pc
+    - grub2-pc-modules
