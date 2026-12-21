@@ -24,7 +24,6 @@ install:
     - ptyxis
     - gvfs
     - gvfs-mtp
-    - gvfs-smb
     - cascadia-code-nf-fonts
     - adwaita-sans-fonts
     - google-noto-color-emoji-fonts
@@ -44,14 +43,14 @@ install:
     - lm_sensors
 
     # Supporto per filesystem e dispositivi rimovibili
-    - btrfs-progs
+    # - btrfs-progs
     - dosfstools
     - exfatprogs
     - ntfs-3g
-    - udftools
-    - xfsprogs
-    - steam-devices
-    - gamemode
+    # - udftools
+    # - xfsprogs
+    # - steam-devices
+    # - gamemode
     - dbus
 
     # ---------------------------------------------------------
@@ -196,7 +195,7 @@ install:
     # Containers / Dev — futuri
     # ---------------------------------------------------------
     - podman
-    - fuse-overlayfs
+    # - fuse-overlayfs
     - toolbox
     # - distrobox
     # - buildah
