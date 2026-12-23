@@ -1,0 +1,103 @@
+[include]
+files = []
+
+[include.optional]
+files = ["noctalia.toml"]
+
+[general]
+autostart = ["noctalia"]
+xwayland = false
+attach_modal_dialogs = true
+focus_on_activate = true
+
+[appearance.blur]
+radius = 0
+client_requests = false
+
+[input.keyboard]
+numlock_toggle = false
+
+[input.focus]
+follows_mouse = "sloppy"
+hover_raises = false
+refocus_raises = true
+
+[keybinds]
+"Super+Return" = { action = "spawn ghostty", repeat = false }
+"Super+Space" = "spawn noctalia msg panel-toggle launcher"
+"Super+Q" = { action = "window-close", repeat = false }
+"Super+Shift+Escape" = "session-quit"
+"Super+Shift+I" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+"Super+Left" = "window-focus-left"
+"Super+Down" = "window-focus-down"
+"Super+Up" = "window-focus-up"
+"Super+Right" = "window-focus-right"
+"Super+H" = "window-focus-left"
+"Super+J" = "window-focus-down"
+"Super+K" = "window-focus-up"
+"Super+L" = "window-focus-right"
+"Super+Shift+Left" = "column-move-left"
+"Super+Shift+Down" = "window-move-down"
+"Super+Shift+Up" = "window-move-up"
+"Super+Shift+Right" = "column-move-right"
+
+"Super+T" = { action = "window-toggle-floating", repeat = false }
+"Super+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Super+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Super+R" = "window-cycle-primary-extent"
+"Super+W" = { action = "column-toggle-tabbed", repeat = false }
+"Super+O" = { action = "overview-toggle", repeat = false }
+
+"Super+1" = "workspace-switch --index 1"
+"Super+2" = "workspace-switch --index 2"
+"Super+3" = "workspace-switch --index 3"
+"Super+4" = "workspace-switch --index 4"
+"Super+5" = "workspace-switch --index 5"
+"Super+Shift+1" = "window-move-to-workspace --index 1"
+"Super+Shift+2" = "window-move-to-workspace --index 2"
+"Super+Shift+3" = "window-move-to-workspace --index 3"
+"Super+Shift+4" = "window-move-to-workspace --index 4"
+"Super+Shift+5" = "window-move-to-workspace --index 5"
+
+"Super+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
+"Super+Tab" = "scratchpad-focus-next"
+
+[layout]
+extent_presets = [1.0, 0.5]
+
+[layout.scrolling]
+default_extent_fraction = 1.0
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[hot_corners.top_left]
+enabled = false

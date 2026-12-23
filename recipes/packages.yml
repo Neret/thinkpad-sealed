@@ -3,27 +3,21 @@
 type: dnf
 repos:
   cleanup: true
+  files:
+    - https://repos.fyralabs.com/terra$releasever/terra.repo
 
 install:
   install-weak-deps: false
   packages:
     # ---------------------------------------------------------
-    # GNOME Desktop — componenti host
+    # Noctalia Desktop — componenti host (stack Umbriel, repo Terra)
     # ---------------------------------------------------------
-    - gdm
-    - gnome-shell
-    - gnome-session
-    - gnome-session-wayland-session
-    - gnome-settings-daemon
-    - gnome-control-center
-    - gnome-initial-setup
-    - gnome-keyring
-    - gnome-keyring-pam
-    - gnome-bluetooth
-    - nautilus
-    - ptyxis
+    - terra-release
+    - noctalia-greeter
+    - ghostty
     - gvfs
     - gvfs-mtp
+    - gvfs-smb
     - cascadia-code-nf-fonts
     - adwaita-sans-fonts
     - google-noto-color-emoji-fonts
@@ -31,53 +25,31 @@ install:
     - plymouth-theme-spinner
     - udisks2
     - xdg-desktop-portal
-    - xdg-desktop-portal-gnome
     - xdg-desktop-portal-gtk
     - xdg-user-dirs
     - xdg-user-dirs-gtk
     - xdg-utils
-    # - gnome-tweaks
-    # - gnome-shell-extension-gsconnect
-    # - gnome-extensions-app
     - nethogs
     - lm_sensors
 
     # Supporto per filesystem e dispositivi rimovibili
-    # - btrfs-progs
     - dosfstools
     - exfatprogs
     - ntfs-3g
-    # - udftools
-    # - xfsprogs
-    # - steam-devices
-    # - gamemode
-    - dbus
 
     # ---------------------------------------------------------
-    # Networking
+    # Networking (systemd-networkd + iwd + systemd-resolved + nftables)
     # ---------------------------------------------------------
-    - NetworkManager
-    - NetworkManager-wifi
-    - NetworkManager-bluetooth
-    - wpa_supplicant
+    - iwd
+    - systemd-resolved
+    - nftables
     - openssh-clients
     - iputils
-    - bluez
-    - firewalld
-    - systemd-resolved
-    # - btop
-    # - strace
-    - lsof
-    - bind-utils
-    - chrony
     - iproute
-    - cracklib-dicts
-    # - NetworkManager-cloud-setup
-    # - nmstate
-    # - nmap
-    # - iperf3
-    # - mtr
-    # - traceroute
+    - bind-utils
+    - lsof
+    - bluez
+    - chrony
 
     # ---------------------------------------------------------
     # Boot, sicurezza e storage
@@ -94,8 +66,11 @@ install:
     - zram-generator-defaults
     - systemd-oomd-defaults
     - authselect
+    - sbsigntools
 
-    # Audio, power, and firmware updates
+    # ---------------------------------------------------------
+    # Audio, power, firmware e hardware ThinkPad T14s Gen 1 AMD
+    # ---------------------------------------------------------
     - pipewire
     - pipewire-pulseaudio
     - wireplumber
@@ -105,10 +80,6 @@ install:
     - fwupd
     - fwupd-efi
     - wireless-regdb
-
-    # ---------------------------------------------------------
-    # Firmware e hardware ThinkPad T14s Gen 1 AMD
-    # ---------------------------------------------------------
     - amd-gpu-firmware
     - amd-ucode-firmware
     - iwlwifi-mvm-firmware
@@ -116,18 +87,12 @@ install:
     - mesa-vulkan-drivers
     - vulkan-loader
 
-
-    # Flatpak applications are installed separately by flatpaks.yml
+    # ---------------------------------------------------------
+    # Flatpak, shell e CLI essenziali
+    # ---------------------------------------------------------
     - flatpak
-
-    # Usati da sealed-esp-update
-    - sbsigntools
-
-    # Italian and English locales
     - glibc-langpack-it
     - glibc-langpack-en
-
-    # User shell and command-line tools
     - zsh
     - zsh-autosuggestions
     - zsh-syntax-highlighting
@@ -139,7 +104,6 @@ install:
     - fzf
     - ripgrep
     - ugrep
-    # - micro
     - git-core
     - which
     - curl
@@ -153,10 +117,6 @@ install:
     - bash-completion
     - unzip
     - fastfetch
-    # - gcc
-    # - make
-    # - gdb
-    # - mise 
 
     # ---------------------------------------------------------
     # Diagnostica hardware — host
@@ -166,61 +126,9 @@ install:
     - dmidecode
     - smartmontools
     - nvme-cli
-    # - tcpdump
 
     # ---------------------------------------------------------
-    # Fonts & Themes
-    # ---------------------------------------------------------
-    # - papirus-icon-theme
-    # - rsms-inter-fonts
-    # - fontconfig
-
-    # ---------------------------------------------------------
-    # Virtualization — futura
-    # ---------------------------------------------------------
-    # - qemu-kvm
-    # - libvirt
-    # - virt-install
-    # - virt-manager
-    # - virt-viewer
-    # - guestfs-tools
-    # - libguestfs-tools
-    # - bridge-utils
-    # - dnsmasq
-    # - edk2-ovmf
-    # - swtpm
-    # - swtpm-tools
-
-    # ---------------------------------------------------------
-    # Containers / Dev — futuri
+    # Containers / Dev
     # ---------------------------------------------------------
     - podman
-    # - fuse-overlayfs
     - toolbox
-    # - distrobox
-    # - buildah
-    # - crane
-    # - yq
-    # - docker-compose
-    # - podman-compose
-
-    # ---------------------------------------------------------
-    # Multimedia / Codecs — futuri, solo per app RPM native
-    # ---------------------------------------------------------
-    # - ffmpeg
-    # - libavcodec-freeworld
-    # - gstreamer1-plugins-bad-freeworld
-    # - gstreamer1-plugins-ugly
-    # - gstreamer1-plugin-libav
-    # - gstreamer1-vaapi
-
-    # ---------------------------------------------------------
-    # Backup / Sync — futuri
-    # ---------------------------------------------------------
-    # - borgbackup
-    # - restic
-    # - rclone
-    # - syncthing
-    # - timeshift
-
-

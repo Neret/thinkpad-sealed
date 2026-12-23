@@ -1,0 +1,17 @@
+[Match]
+Name=wl*
+
+[Network]
+DHCP=yes
+# Equivalente di ipv6.ip6-privacy=2 (usa indirizzi temporanei per il traffico in uscita)
+IPv6PrivacyExtensions=yes
+# Equivalente di ipv6.addr-gen-mode=stable-privacy (per link-local)
+IPv6LinkLocalAddressGenerationMode=stable-privacy
+
+# Se usi DoT strict su systemd-resolved, puoi ignorare i DNS offerti dal DHCP/RA
+[DHCPv4]
+UseDNS=no
+RouteMetric=600
+
+[IPv6AcceptRA]
+UseDNS=no

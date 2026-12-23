@@ -2,7 +2,7 @@
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 version: 1
 name: fedora-bootc-sealed-os
-description: Minimal Fedora bootc GNOME image for the ThinkPad T14s Gen 1 AMD
+description: Minimal Fedora bootc Noctalia/Umbriel image for the ThinkPad T14s Gen 1 AMD
 base-image: ghcr.io/neret/fedora-bootc-sealed-os-minimal-base
 image-version: 45
 
@@ -13,13 +13,12 @@ modules:
     files:
       - source: system
         destination: /
-  - type: gschema-overrides
-    include:
-      - zz0-thinkpad.gschema.override
 
   - type: script
     scripts:
       - assets.sh
+
+  - type: script
     snippets:
       - useradd -D -s /usr/bin/zsh
       - ln -sf /usr/lib/systemd/system/graphical.target /etc/systemd/system/default.target
@@ -30,24 +29,31 @@ modules:
   - type: systemd
     system:
       enabled:
-        - gdm.service
-        - NetworkManager.service
+        - greetd.service
+        - systemd-networkd.service
+        - iwd.service
         - systemd-resolved.service
+        - nftables.service
         - chronyd.service
         - bluetooth.service
-        - firewalld.service
         - power-profiles-daemon.service
         - systemd-boot-update.service
         - systemd-oomd.service
       disabled:
-        - NetworkManager-wait-online.service
+        - systemd-networkd-wait-online.service
     user:
       enabled:
         - podman.socket
 
   - type: script
     snippets:
-      - kver="$(ls -1 /usr/lib/modules | sort -V | tail -n1)" && dracut --force --reproducible --no-hostonly --omit "nfs iscsi nvmf mdraid dmraid multipath lvm" --add bootc --kver "$kver" "/usr/lib/modules/$kver/initramfs.img"
+      - |
+        kver="$(ls -1 /usr/lib/modules | sort -V | tail -n1)"
+        dracut --force --reproducible --no-hostonly \
+          --omit "nfs iscsi nvmf mdraid dmraid multipath lvm" \
+          --add bootc \
+          --kver "$kver" \
+          "/usr/lib/modules/$kver/initramfs.img"
 
   - from-file: flatpaks.yml
 
