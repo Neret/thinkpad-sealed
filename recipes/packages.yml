@@ -3,8 +3,6 @@
 type: dnf
 repos:
   cleanup: true
-  files:
-    - https://repos.fyralabs.com/terra$releasever/terra.repo
 
 install:
   install-weak-deps: false
@@ -12,7 +10,6 @@ install:
     # ---------------------------------------------------------
     # Noctalia Desktop — componenti host (stack Umbriel, repo Terra)
     # ---------------------------------------------------------
-    - terra-release
     - noctalia-greeter
     - ghostty
     - gvfs
@@ -72,7 +69,7 @@ install:
     # Audio, power, firmware e hardware ThinkPad T14s Gen 1 AMD
     # ---------------------------------------------------------
     - pipewire
-    - pipewire-pulseaudio
+    - pipewire-pulse
     - wireplumber
     - alsa-ucm
     - upower
@@ -82,7 +79,6 @@ install:
     - wireless-regdb
     - amd-gpu-firmware
     - amd-ucode-firmware
-    - iwlwifi-mvm-firmware
     - mesa-dri-drivers
     - mesa-vulkan-drivers
     - vulkan-loader

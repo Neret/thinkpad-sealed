@@ -1,4 +1,3 @@
----
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 version: 1
 name: fedora-bootc-sealed-os
@@ -7,6 +6,15 @@ base-image: ghcr.io/neret/fedora-bootc-sealed-os-minimal-base
 image-version: 45
 
 modules:
+  - type: script
+    snippets:
+      - |
+        set -euo pipefail
+        rel="$(rpm -E %fedora)"
+        dnf install -y --nogpgcheck \
+          --repofrompath "terra,https://repos.fyralabs.com/terra${rel}" \
+          terra-release terra-gpg-keys
+
   - from-file: packages.yml
 
   - type: files
@@ -20,11 +28,13 @@ modules:
 
   - type: script
     snippets:
-      - useradd -D -s /usr/bin/zsh
-      - ln -sf /usr/lib/systemd/system/graphical.target /etc/systemd/system/default.target
-      - mkdir -p /efi
-      - chmod 0755 /usr/bin/sealed-esp-update
-      - 'authselect enable-feature with-fingerprint || echo "WARN - authselect non configurato, fprintd non attivo in PAM"'
+      - |
+        set -euo pipefail
+        useradd -D -s /usr/bin/zsh
+        ln -sf /usr/lib/systemd/system/graphical.target /etc/systemd/system/default.target
+        mkdir -p /efi
+        chmod 0755 /usr/bin/sealed-esp-update
+        authselect enable-feature with-fingerprint || echo "WARN - authselect non configurato, fprintd non attivo in PAM"
 
   - type: systemd
     system:
@@ -48,6 +58,7 @@ modules:
   - type: script
     snippets:
       - |
+        set -euo pipefail
         kver="$(ls -1 /usr/lib/modules | sort -V | tail -n1)"
         dracut --force --reproducible --no-hostonly \
           --omit "nfs iscsi nvmf mdraid dmraid multipath lvm" \
@@ -61,6 +72,12 @@ modules:
 
   - type: script
     snippets:
-      - sed -i 's|ghcr.io/Neret/|ghcr.io/neret/|g' /etc/containers/policy.json /etc/containers/registries.d/*.yaml
-      - grep -q 'ghcr.io/neret/fedora-bootc-sealed-os' /etc/containers/policy.json
-      - grep -q 'ghcr.io/neret/fedora-bootc-sealed-os' /etc/containers/registries.d/*.yaml
+      - |
+        set -euo pipefail
+        shopt -s nullglob
+        reg_files=(/etc/containers/registries.d/*.yaml)
+        sed -i 's|ghcr.io/Neret/|ghcr.io/neret/|g' /etc/containers/policy.json "${reg_files[@]}"
+        grep -q 'ghcr.io/neret/fedora-bootc-sealed-os' /etc/containers/policy.json
+        if (( ${#reg_files[@]} > 0 )); then
+          grep -q 'ghcr.io/neret/fedora-bootc-sealed-os' "${reg_files[@]}"
+        fi
