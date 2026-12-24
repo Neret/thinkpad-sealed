@@ -86,7 +86,7 @@ modules:
     snippets:
       - |
         set -euo pipefail
-        rpm -q greetd noctalia-greeter noctalia umbriel
+        rpm -q greetd noctalia-greeter noctalia umbriel iwlwifi-mvm-firmware
         grep -q noctalia-greeter-session /etc/greetd/config.toml
         test -x /usr/bin/noctalia-greeter-session
         test -f /usr/share/wayland-sessions/umbriel.desktop

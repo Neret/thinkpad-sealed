@@ -81,6 +81,7 @@ install:
     - fwupd
     - fwupd-efi
     - wireless-regdb
+    - iwlwifi-mvm-firmware
     - amd-gpu-firmware
     - amd-ucode-firmware
     - mesa-dri-drivers
