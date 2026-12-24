@@ -47,6 +47,7 @@ install:
     - lsof
     - bluez
     - chrony
+    - systemd-networkd
 
     # ---------------------------------------------------------
     # Boot, sicurezza e storage

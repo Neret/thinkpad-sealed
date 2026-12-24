@@ -1,0 +1,13 @@
+[Match]
+Name=en*
+
+[Network]
+DHCP=yes
+IPv6PrivacyExtensions=yes
+
+[DHCPv4]
+UseDNS=no
+RouteMetric=100
+
+[IPv6AcceptRA]
+UseDNS=no
