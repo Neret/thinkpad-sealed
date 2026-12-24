@@ -14,6 +14,15 @@ install:
     - greetd
     - noctalia
     - umbriel
+    - cava
+    - btop
+    - qt5ct
+    - qt6ct
+    - xdg-desktop-portal-umbriel
+    - luciole
+    - adw-gtk3-theme
+    - gnome-keyring
+    - gnome-keyring-pam
     - ghostty
     - gvfs
     - gvfs-mtp
