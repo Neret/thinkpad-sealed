@@ -18,11 +18,12 @@ install:
     - btop
     - qt5ct
     - qt6ct
+    - qt5-qtwayland
+    - qt6-qtwayland
     - xdg-desktop-portal-umbriel
     - luciole
     - adw-gtk3-theme
-    - gnome-keyring
-    - gnome-keyring-pam
+    - dconf
     - ghostty
     - gvfs
     - gvfs-mtp
@@ -36,7 +37,6 @@ install:
     - xdg-desktop-portal
     - xdg-desktop-portal-gtk
     - xdg-user-dirs
-    - xdg-user-dirs-gtk
     - xdg-utils
     - nethogs
     - lm_sensors

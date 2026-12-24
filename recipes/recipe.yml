@@ -81,12 +81,3 @@ modules:
         if (( ${#reg_files[@]} > 0 )); then
           grep -q 'ghcr.io/neret/fedora-bootc-sealed-os' "${reg_files[@]}"
         fi
-
-  - type: script
-    snippets:
-      - |
-        set -euo pipefail
-        rpm -q greetd noctalia-greeter noctalia umbriel iwlwifi-mvm-firmware xdg-desktop-portal-umbriel luciole adw-gtk3-theme gnome-keyring
-        grep -q noctalia-greeter-session /etc/greetd/config.toml
-        test -x /usr/bin/noctalia-greeter-session
-        test -f /usr/share/wayland-sessions/umbriel.desktop

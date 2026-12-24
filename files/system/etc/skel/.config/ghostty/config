@@ -1,0 +1,52 @@
+# ~/.config/ghostty/config
+
+# Tipografia
+font-family = "Cascadia Code NF"
+font-size = 14
+font-thicken = true
+adjust-cell-height = 8%
+
+# Trasparenza e blur
+background-opacity = 0.88
+background-blur-radius = 20
+
+# Finestra e padding
+window-padding-x = 14
+window-padding-y = 12
+window-padding-balance = true
+window-decoration = none
+confirm-close-surface = false
+
+# Cursore
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor
+
+# Palette sobria (base scura + accento ciano)
+background = 0e1116
+foreground = d4dae3
+selection-background = 243447
+selection-foreground = e6edf3
+
+palette = 0=161b22
+palette = 1=e06c75
+palette = 2=98c379
+palette = 3=e5c07b
+palette = 4=61afef
+palette = 5=c678dd
+palette = 6=56b6c2
+palette = 7=abb2bf
+
+palette = 8=5c6370
+palette = 9=e06c75
+palette = 10=98c379
+palette = 11=e5c07b
+palette = 12=61afef
+palette = 13=c678dd
+palette = 14=56b6c2
+palette = 15=eef2f7
+
+# Comportamento e clipboard
+copy-on-select = clipboard
+mouse-hide-while-typing = true
+scrollback-limit = 100000
