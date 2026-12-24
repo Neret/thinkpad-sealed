@@ -13,5 +13,8 @@ IPv6LinkLocalAddressGenerationMode=stable-privacy
 UseDNS=no
 RouteMetric=600
 
+[DHCPv6]
+UseDNS=no
+
 [IPv6AcceptRA]
 UseDNS=no

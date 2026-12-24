@@ -9,5 +9,8 @@ IPv6PrivacyExtensions=yes
 UseDNS=no
 RouteMetric=100
 
+[DHCPv6]
+UseDNS=no
+
 [IPv6AcceptRA]
 UseDNS=no

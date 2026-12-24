@@ -9,7 +9,7 @@ configurations:
       title: Flathub
     install:
       - com.github.tchx84.Flatseal
-      - de.haeckerfelix.Fragments
+      # - de.haeckerfelix.Fragments
       # - io.github.flattool.Warehouse
       # - io.missioncenter.MissionCenter
       - org.mozilla.firefox
