@@ -27,7 +27,7 @@ install:
     - ghostty
     - gvfs
     - gvfs-mtp
-    - gvfs-smb
+    # - gvfs-smb
     - cascadia-code-nf-fonts
     - adwaita-sans-fonts
     - google-noto-color-emoji-fonts

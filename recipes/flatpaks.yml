@@ -12,8 +12,10 @@ configurations:
       # - de.haeckerfelix.Fragments
       # - io.github.flattool.Warehouse
       # - io.missioncenter.MissionCenter
+      - org.qbittorrent.qBittorrent
       - org.mozilla.firefox
       - org.localsend.localsend_app
+      - io.mpv.Mpv
       # - com.bitwarden.desktop
       # - com.github.wwmm.easyeffects
       # - com.github.jeromerobert.pdfarranger
