@@ -11,6 +11,9 @@ install:
     # Noctalia Desktop — componenti host (stack Umbriel, repo Terra)
     # ---------------------------------------------------------
     - noctalia-greeter
+    - greetd
+    - noctalia
+    - umbriel
     - ghostty
     - gvfs
     - gvfs-mtp
