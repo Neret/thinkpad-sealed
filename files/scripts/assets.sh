@@ -38,6 +38,17 @@ tar -xzf "$tmp/starship.tar.gz" -C "$tmp" --no-same-owner starship
 install -m 0755 "$tmp/starship" /usr/bin/starship
 [[ "$(/usr/bin/starship --version)" == *"$STARSHIP_VER"* ]]
 
+# ---------- Ghostty terminfo ----------
+if command -v infocmp >/dev/null 2>&1 && command -v tic >/dev/null 2>&1; then
+  if infocmp -x xterm-ghostty >/dev/null 2>&1; then
+    infocmp -x xterm-ghostty | tic -x -o /usr/share/terminfo -
+  else
+    echo "::warning::terminfo xterm-ghostty non trovato in build"
+  fi
+else
+  echo "::warning::infocmp o tic assenti: salto la compilazione del terminfo di Ghostty"
+fi
+
 # ---------- Zed ----------
 fetch_verify \
   "https://github.com/zed-industries/zed/releases/download/v${ZED_VER}/zed-linux-x86_64.tar.gz" \
