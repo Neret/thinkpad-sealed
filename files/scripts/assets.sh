@@ -61,7 +61,8 @@ mkdir "$tmp/rediwm"
 tar -xzf "$tmp/rediwm.tar.gz" -C "$tmp/rediwm" --strip-components=1 --no-same-owner
 
 # solo dipendenze di runtime, niente compilazione
-dnf install -y $(grep -v '^#' "$tmp/rediwm/DEPENDS")
+mapfile -t rediwm_deps < <(grep -Ev '^(#|$)' "$tmp/rediwm/DEPENDS")
+dnf install -y "${rediwm_deps[@]}"
 
 sh "$tmp/rediwm/scripts/install-session-root.sh" \
   "$tmp/rediwm" "$tmp/rediwm/zig-out/release-safe" no
