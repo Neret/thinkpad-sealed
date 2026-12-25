@@ -15,12 +15,8 @@ set -euo pipefail
 #ZED_VER="1.33.0"
 #ZED_SHA256="6faf1458d6b77315b9db8d1e5d2ce8d38bf0b0ed31b70d546abc040760da3eba"
 
-REDWM_INSTALL_URL="https://rediwm.redios.org/install.sh"
-REDWM_INSTALL_SHA256="85c9c17dbc99c7f934a0b4499a2b229981a995e2e896760b74d03c774f745b5a"
-
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-
 # Scarica via HTTPS/TLS 1.3 e verifica lo SHA256: fetch_verify <url> <sha256> <file>
 fetch_verify() {
   local url="$1" sha="$2" out="$3"
@@ -53,8 +49,34 @@ else
 fi
 
 # ---------- RediWM ----------
-fetch_verify "$REDWM_INSTALL_URL" "$REDWM_INSTALL_SHA256" "$tmp/rediwm-install.sh"
-sh "$tmp/rediwm-install.sh"
+# Release precompilata, senza install.sh (compila da sorgente se mancano gli asset
+# e rifiuta di girare come root senza sudo). Aggiorna versione E sha256 insieme.
+REDIWM_VER="0.4.1"
+REDIWM_SHA256="4e61bb5ee0c8e71ec674bb3e623235dfc0b460d175922ca3e83217bd10815199"
+
+fetch_verify \
+  "https://github.com/oxydizer/rediwm/releases/download/v${REDIWM_VER}/rediwm-fedora-x86_64.tar.gz" \
+  "$REDIWM_SHA256" "$tmp/rediwm.tar.gz"
+mkdir "$tmp/rediwm"
+tar -xzf "$tmp/rediwm.tar.gz" -C "$tmp/rediwm" --strip-components=1 --no-same-owner
+
+# solo dipendenze di runtime, niente compilazione
+dnf install -y $(grep -v '^#' "$tmp/rediwm/DEPENDS")
+
+sh "$tmp/rediwm/scripts/install-session-root.sh" \
+  "$tmp/rediwm" "$tmp/rediwm/zig-out/release-safe" no
+
+# librerie dinamiche mancanti: in un'immagine immutabile e' un errore
+missing="$(ldd /usr/local/bin/rediwm* 2>&1 | grep 'not found' || true)"
+if [[ -n "$missing" ]]; then
+  echo "::error::librerie mancanti per RediWM:"
+  echo "$missing"
+  exit 1
+fi
+
+if [[ -L /usr/local ]]; then
+  echo "::warning::/usr/local punta a $(readlink -f /usr/local): controlla che RediWM si aggiorni con bootc"
+fi
 
 # ---------- Zed ----------
 #fetch_verify \
