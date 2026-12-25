@@ -10,18 +10,7 @@ install:
     # ---------------------------------------------------------
     # Noctalia Desktop — componenti host (stack Umbriel, repo Terra)
     # ---------------------------------------------------------
-    - noctalia-greeter
-    - greetd
-    - noctalia
-    - umbriel
-    - cava
     - btop
-    - qt5ct
-    - qt6ct
-    - qt5-qtwayland
-    - qt6-qtwayland
-    - xdg-desktop-portal-umbriel
-    - luciole
     - adw-gtk3-theme
     - dconf
     - ghostty
@@ -102,7 +91,7 @@ install:
     # ---------------------------------------------------------
     - flatpak
     - glibc-langpack-it
-    - glibc-langpack-en
+    - starship
     - zsh
     - zsh-autosuggestions
     - zsh-syntax-highlighting

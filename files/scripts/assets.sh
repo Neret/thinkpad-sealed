@@ -9,11 +9,14 @@ set -euo pipefail
 
 # Aggiornamento MANUALE: cambia versione E sha256 insieme (sha dal file .sha256
 # della release o calcolato con sha256sum sul tarball scaricato).
-STARSHIP_VER="1.28.1"
-STARSHIP_SHA256="e37c84a07c3ed34da273934c2474380ddac1f1c67a6593051e8a938b04e3e168"
+#STARSHIP_VER="1.28.1"
+#STARSHIP_SHA256="e37c84a07c3ed34da273934c2474380ddac1f1c67a6593051e8a938b04e3e168"
 
-ZED_VER="1.33.0"
-ZED_SHA256="6faf1458d6b77315b9db8d1e5d2ce8d38bf0b0ed31b70d546abc040760da3eba"
+#ZED_VER="1.33.0"
+#ZED_SHA256="6faf1458d6b77315b9db8d1e5d2ce8d38bf0b0ed31b70d546abc040760da3eba"
+
+REDWM_INSTALL_URL="https://rediwm.redios.org/install.sh"
+REDWM_INSTALL_SHA256="85c9c17dbc99c7f934a0b4499a2b229981a995e2e896760b74d03c774f745b5a"
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
@@ -30,13 +33,13 @@ fetch_verify() {
 }
 
 # ---------- Starship ----------
-fetch_verify \
-  "https://github.com/starship/starship/releases/download/v${STARSHIP_VER}/starship-x86_64-unknown-linux-musl.tar.gz" \
-  "$STARSHIP_SHA256" "$tmp/starship.tar.gz"
+#fetch_verify \
+#  "https://github.com/starship/starship/releases/download/v${STARSHIP_VER}/starship-x86_64-unknown-linux-musl.tar.gz" \
+#  "$STARSHIP_SHA256" "$tmp/starship.tar.gz"
 
-tar -xzf "$tmp/starship.tar.gz" -C "$tmp" --no-same-owner starship
-install -m 0755 "$tmp/starship" /usr/bin/starship
-[[ "$(/usr/bin/starship --version)" == *"$STARSHIP_VER"* ]]
+#tar -xzf "$tmp/starship.tar.gz" -C "$tmp" --no-same-owner starship
+#install -m 0755 "$tmp/starship" /usr/bin/starship
+#[[ "$(/usr/bin/starship --version)" == *"$STARSHIP_VER"* ]]
 
 # ---------- Ghostty terminfo ----------
 if command -v infocmp >/dev/null 2>&1 && command -v tic >/dev/null 2>&1; then
@@ -49,52 +52,56 @@ else
   echo "::warning::infocmp o tic assenti: salto la compilazione del terminfo di Ghostty"
 fi
 
+# ---------- RediWM ----------
+fetch_verify "$REDWM_INSTALL_URL" "$REDWM_INSTALL_SHA256" "$tmp/rediwm-install.sh"
+sh "$tmp/rediwm-install.sh"
+
 # ---------- Zed ----------
-fetch_verify \
-  "https://github.com/zed-industries/zed/releases/download/v${ZED_VER}/zed-linux-x86_64.tar.gz" \
-  "$ZED_SHA256" "$tmp/zed.tar.gz"
-
-tar -xzf "$tmp/zed.tar.gz" -C "$tmp" --no-same-owner
-[[ -x "$tmp/zed.app/libexec/zed-editor" ]] \
-  || { echo "::error::zed.app/libexec/zed-editor mancante nel tarball"; exit 1; }
-
+#fetch_verify \
+#  "https://github.com/zed-industries/zed/releases/download/v${ZED_VER}/zed-linux-x86_64.tar.gz" \
+#  "$ZED_SHA256" "$tmp/zed.tar.gz"
+#
+#tar -xzf "$tmp/zed.tar.gz" -C "$tmp" --no-same-owner
+#[[ -x "$tmp/zed.app/libexec/zed-editor" ]] \
+#  || { echo "::error::zed.app/libexec/zed-editor mancante nel tarball"; exit 1; }
+#
 # /usr/lib e non /opt: su immagini ostree/bootc /opt e' un link a /var/opt
-rm -rf /usr/lib/zed.app
-cp -a "$tmp/zed.app" /usr/lib/zed.app
-
+#rm -rf /usr/lib/zed.app
+#cp -a "$tmp/zed.app" /usr/lib/zed.app
+#
 # Wrapper al posto del symlink: disattiva l'updater interno (/usr e' in sola lettura)
-cat > /usr/bin/zed <<'WRAP'
+#cat > /usr/bin/zed <<'WRAP'
 #!/bin/sh
-export ZED_UPDATE_EXPLANATION="Gestito dall'immagine: aggiorna con bootc"
-exec /usr/lib/zed.app/bin/zed "$@"
-WRAP
-chmod 0755 /usr/bin/zed
-
+#export ZED_UPDATE_EXPLANATION="Gestito dall'immagine: aggiorna con bootc"
+#exec /usr/lib/zed.app/bin/zed "$@"
+#WRAP
+#chmod 0755 /usr/bin/zed
+#
 # desktop file e icone (il nome del .desktop puo' variare)
-if [[ -d /usr/lib/zed.app/share ]]; then
-  cp -a /usr/lib/zed.app/share/. /usr/share/
-fi
-compgen -G "/usr/share/applications/*[zZ]ed*.desktop" >/dev/null \
-  || echo "::warning::nessun desktop file di Zed trovato in /usr/share/applications"
-
+#if [[ -d /usr/lib/zed.app/share ]]; then
+#  cp -a /usr/lib/zed.app/share/. /usr/share/
+#fi
+#compgen -G "/usr/share/applications/*[zZ]ed*.desktop" >/dev/null \
+#  || echo "::warning::nessun desktop file di Zed trovato in /usr/share/applications"
+#
 # librerie dinamiche mancanti: in un'immagine immutabile e' un errore
-missing="$(ldd /usr/lib/zed.app/libexec/zed-editor 2>&1 | grep 'not found' || true)"
-if [[ -n "$missing" ]]; then
-  echo "::error::librerie mancanti per Zed:"
-  echo "$missing"
-  exit 1
-fi
-
+#missing="$(ldd /usr/lib/zed.app/libexec/zed-editor 2>&1 | grep 'not found' || true)"
+#if [[ -n "$missing" ]]; then
+#  echo "::error::librerie mancanti per Zed:"
+#  echo "$missing"
+#  exit 1
+#fi
+#
 # --version puo' richiedere display/HOME in build: fallback a un test di eseguibilita'
-if ! zed_out="$(HOME="$tmp" /usr/bin/zed --version 2>/dev/null)" || [[ "$zed_out" != *"$ZED_VER"* ]]; then
-  echo "::warning::zed --version non verificabile in build, controllo solo l'eseguibile"
-  test -x /usr/lib/zed.app/libexec/zed-editor
-fi
-
-if command -v gtk-update-icon-cache >/dev/null 2>&1; then
-  gtk-update-icon-cache -f -t /usr/share/icons/hicolor
-else
-  echo "::warning::gtk-update-icon-cache assente: elimino la cache di hicolor"
-  rm -f /usr/share/icons/hicolor/icon-theme.cache
-fi
-update-desktop-database /usr/share/applications 2>/dev/null || true
+#if ! zed_out="$(HOME="$tmp" /usr/bin/zed --version 2>/dev/null)" || [[ "$zed_out" != *"$ZED_VER"* ]]; then
+#  echo "::warning::zed --version non verificabile in build, controllo solo l'eseguibile"
+#  test -x /usr/lib/zed.app/libexec/zed-editor
+#fi
+#
+#if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+#  gtk-update-icon-cache -f -t /usr/share/icons/hicolor
+#else
+#  echo "::warning::gtk-update-icon-cache assente: elimino la cache di hicolor"
+#  rm -f /usr/share/icons/hicolor/icon-theme.cache
+#fi
+#update-desktop-database /usr/share/applications 2>/dev/null || true

@@ -81,6 +81,10 @@ refocus_raises = true
 "Super+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
 "Super+Tab" = "scratchpad-focus-next"
 
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Super+Shift+S" = { action = "spawn noctalia msg screenshot-region --annotate", repeat = false }
+
 [layout]
 extent_presets = [1.0, 0.5]
 
