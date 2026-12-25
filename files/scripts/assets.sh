@@ -32,7 +32,6 @@ fetch_verify() {
 #fetch_verify \
 #  "https://github.com/starship/starship/releases/download/v${STARSHIP_VER}/starship-x86_64-unknown-linux-musl.tar.gz" \
 #  "$STARSHIP_SHA256" "$tmp/starship.tar.gz"
-
 #tar -xzf "$tmp/starship.tar.gz" -C "$tmp" --no-same-owner starship
 #install -m 0755 "$tmp/starship" /usr/bin/starship
 #[[ "$(/usr/bin/starship --version)" == *"$STARSHIP_VER"* ]]
@@ -51,33 +50,28 @@ fi
 # ---------- RediWM ----------
 # Release precompilata, senza install.sh (compila da sorgente se mancano gli asset
 # e rifiuta di girare come root senza sudo). Aggiorna versione E sha256 insieme.
-REDIWM_VER="0.4.1"
-REDIWM_SHA256="4e61bb5ee0c8e71ec674bb3e623235dfc0b460d175922ca3e83217bd10815199"
-
-fetch_verify \
-  "https://github.com/oxydizer/rediwm/releases/download/v${REDIWM_VER}/rediwm-fedora-x86_64.tar.gz" \
-  "$REDIWM_SHA256" "$tmp/rediwm.tar.gz"
-mkdir "$tmp/rediwm"
-tar -xzf "$tmp/rediwm.tar.gz" -C "$tmp/rediwm" --strip-components=1 --no-same-owner
-
+#REDIWM_VER="0.4.1"
+#REDIWM_SHA256="4e61bb5ee0c8e71ec674bb3e623235dfc0b460d175922ca3e83217bd10815199"
+#fetch_verify \
+#  "https://github.com/oxydizer/rediwm/releases/download/v${REDIWM_VER}/rediwm-fedora-x86_64.tar.gz" \
+#  "$REDIWM_SHA256" "$tmp/rediwm.tar.gz"
+#mkdir "$tmp/rediwm"
+#tar -xzf "$tmp/rediwm.tar.gz" -C "$tmp/rediwm" --strip-components=1 --no-same-owner
 # solo dipendenze di runtime, niente compilazione
-mapfile -t rediwm_deps < <(grep -Ev '^(#|$)' "$tmp/rediwm/DEPENDS")
-dnf install -y "${rediwm_deps[@]}"
-
-sh "$tmp/rediwm/scripts/install-session-root.sh" \
-  "$tmp/rediwm" "$tmp/rediwm/zig-out/release-safe" no
-
+#mapfile -t rediwm_deps < <(grep -Ev '^(#|$)' "$tmp/rediwm/DEPENDS")
+#dnf install -y "${rediwm_deps[@]}"
+#sh "$tmp/rediwm/scripts/install-session-root.sh" \
+#  "$tmp/rediwm" "$tmp/rediwm/zig-out/release-safe" no
 # librerie dinamiche mancanti: in un'immagine immutabile e' un errore
-missing="$(ldd /usr/local/bin/rediwm* 2>&1 | grep 'not found' || true)"
-if [[ -n "$missing" ]]; then
-  echo "::error::librerie mancanti per RediWM:"
-  echo "$missing"
-  exit 1
-fi
-
-if [[ -L /usr/local ]]; then
-  echo "::warning::/usr/local punta a $(readlink -f /usr/local): controlla che RediWM si aggiorni con bootc"
-fi
+#missing="$(ldd /usr/local/bin/rediwm* 2>&1 | grep 'not found' || true)"
+#if [[ -n "$missing" ]]; then
+#  echo "::error::librerie mancanti per RediWM:"
+#  echo "$missing"
+#  exit 1
+#fi
+#if [[ -L /usr/local ]]; then
+#  echo "::warning::/usr/local punta a $(readlink -f /usr/local): controlla che RediWM si aggiorni con bootc"
+#fi
 
 # ---------- Zed ----------
 #fetch_verify \

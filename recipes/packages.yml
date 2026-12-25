@@ -10,6 +10,10 @@ install:
     # ---------------------------------------------------------
     # Noctalia Desktop — componenti host (stack Umbriel, repo Terra)
     # ---------------------------------------------------------
+    - noctalia-greeter
+    - noctalia
+    - umbriel
+    - luciole
     - btop
     - adw-gtk3-theme
     - dconf
