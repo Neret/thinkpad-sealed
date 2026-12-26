@@ -16,32 +16,30 @@ install:
     - gnome-backgrounds
     - xdg-desktop-portal-gnome
     - firewall-config
-    # Font, portali base e boot splash
+
+    # Font e grafica residui
     - cascadia-code-nf-fonts
-    - adwaita-sans-fonts
     - google-noto-color-emoji-fonts
     - plymouth
     - plymouth-theme-spinner
-    - xdg-desktop-portal
-    - xdg-desktop-portal-gtk
-    - xdg-user-dirs
-    - xdg-utils
+    - amd-gpu-firmware
+    - amd-ucode-firmware
 
-    # Storage e filesystem rimovibili
+    # Storage e diagnostica
     - udisks2
     - dosfstools
     - exfatprogs
     - ntfs-3g
+    - lm_sensors
+    - nethogs
+    - usbutils
+    - dmidecode
+    - smartmontools
+    - nvme-cli
 
     # Rete
-    - networkmanager
-    - systemd-resolved
+    - NetworkManager
     - firewalld
-    - openssh-clients
-    - iputils
-    - iproute
-    - bind-utils
-    - lsof
     - bluez
     - chrony
     - wireless-regdb
@@ -51,69 +49,19 @@ install:
     - systemd-boot-unsigned
     - shim-x64
     - mokutil
-    - efibootmgr
     - cryptsetup
-    - tpm2-tss
-    - tpm2-tools
     - fprintd
     - fprintd-pam
     - zram-generator-defaults
     - systemd-oomd-defaults
-    - authselect
     - sbsigntools
-    - upower
     - power-profiles-daemon
     - fwupd
     - fwupd-efi
 
-    # Audio e grafica (ThinkPad T14s Gen 1 AMD)
-    - pipewire
-    - pipewire-pulse
-    - wireplumber
+    # Audio e container/CLI residui
     - alsa-ucm
-    - amd-gpu-firmware
-    - amd-ucode-firmware
-    - mesa-dri-drivers
-    - mesa-vulkan-drivers
-    - vulkan-loader
-
-    # Flatpak, shell e CLI essenziali
     - flatpak
     - glibc-langpack-it
-    - zsh
-    - zsh-autosuggestions
-    - zsh-syntax-highlighting
-    - shadow-utils
-    - zoxide
-    - bat
-    - eza
-    - fd-find
-    - fzf
-    - ripgrep
-    - ugrep
-    - git-core
-    - which
-    - curl
-    - tar
-    - ncurses
-    - sudo
-    - nano
-    - less
-    - man-db
-    - rsync
-    - bash-completion
-    - unzip
     - fastfetch
-    - lm_sensors
-    - nethogs
-
-    # Diagnostica hardware host
-    - pciutils
-    - usbutils
-    - dmidecode
-    - smartmontools
-    - nvme-cli
-
-    # Container e ambienti dev
-    - podman
     - toolbox
