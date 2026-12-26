@@ -9,8 +9,8 @@ set -euo pipefail
 
 # Aggiornamento MANUALE: cambia versione E sha256 insieme (sha dal file .sha256
 # della release o calcolato con sha256sum sul tarball scaricato).
-#STARSHIP_VER="1.28.1"
-#STARSHIP_SHA256="e37c84a07c3ed34da273934c2474380ddac1f1c67a6593051e8a938b04e3e168"
+STARSHIP_VER="1.28.1"
+STARSHIP_SHA256="e37c84a07c3ed34da273934c2474380ddac1f1c67a6593051e8a938b04e3e168"
 
 #ZED_VER="1.33.0"
 #ZED_SHA256="6faf1458d6b77315b9db8d1e5d2ce8d38bf0b0ed31b70d546abc040760da3eba"
@@ -29,23 +29,23 @@ fetch_verify() {
 }
 
 # ---------- Starship ----------
-#fetch_verify \
-#  "https://github.com/starship/starship/releases/download/v${STARSHIP_VER}/starship-x86_64-unknown-linux-musl.tar.gz" \
-#  "$STARSHIP_SHA256" "$tmp/starship.tar.gz"
-#tar -xzf "$tmp/starship.tar.gz" -C "$tmp" --no-same-owner starship
-#install -m 0755 "$tmp/starship" /usr/bin/starship
-#[[ "$(/usr/bin/starship --version)" == *"$STARSHIP_VER"* ]]
+fetch_verify \
+  "https://github.com/starship/starship/releases/download/v${STARSHIP_VER}/starship-x86_64-unknown-linux-musl.tar.gz" \
+  "$STARSHIP_SHA256" "$tmp/starship.tar.gz"
+tar -xzf "$tmp/starship.tar.gz" -C "$tmp" --no-same-owner starship
+install -m 0755 "$tmp/starship" /usr/bin/starship
+[[ "$(/usr/bin/starship --version)" == *"$STARSHIP_VER"* ]]
 
 # ---------- Ghostty terminfo ----------
-if command -v infocmp >/dev/null 2>&1 && command -v tic >/dev/null 2>&1; then
-  if infocmp -x xterm-ghostty >/dev/null 2>&1; then
-    infocmp -x xterm-ghostty | tic -x -o /usr/share/terminfo -
-  else
-    echo "::warning::terminfo xterm-ghostty non trovato in build"
-  fi
-else
-  echo "::warning::infocmp o tic assenti: salto la compilazione del terminfo di Ghostty"
-fi
+#if command -v infocmp >/dev/null 2>&1 && command -v tic >/dev/null 2>&1; then
+#  if infocmp -x xterm-ghostty >/dev/null 2>&1; then
+#    infocmp -x xterm-ghostty | tic -x -o /usr/share/terminfo -
+#  else
+#    echo "::warning::terminfo xterm-ghostty non trovato in build"
+#  fi
+#else
+#  echo "::warning::infocmp o tic assenti: salto la compilazione del terminfo di Ghostty"
+#fi
 
 # ---------- RediWM ----------
 # Release precompilata, senza install.sh (compila da sorgente se mancano gli asset

@@ -1,20 +1,11 @@
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 version: 1
 name: fedora-bootc-sealed-os
-description: Minimal Fedora bootc Noctalia/Umbriel image for the ThinkPad T14s Gen 1 AMD
+description: Minimal Fedora bootc GNOME image for the ThinkPad T14s Gen 1 AMD
 base-image: ghcr.io/neret/fedora-bootc-sealed-os-minimal-base
 image-version: 45
 
 modules:
-  - type: script
-    snippets:
-      - |
-        set -euo pipefail
-        rel="$(rpm -E %fedora)"
-        dnf install -y --nogpgcheck \
-          --repofrompath "terra,https://repos.fyralabs.com/terra${rel}" \
-          terra-release terra-gpg-keys
-
   - from-file: packages.yml
 
   - type: files
@@ -22,9 +13,13 @@ modules:
       - source: system
         destination: /
 
-  - type: script
-    scripts:
-      - assets.sh
+  - type: gschema-overrides
+    include:
+      - zz0-thinkpad.gschema.override
+
+#  - type: script
+#    scripts:
+#      - assets.sh
 
   - type: script
     snippets:
@@ -39,18 +34,17 @@ modules:
   - type: systemd
     system:
       enabled:
-        - greetd.service
-        - systemd-networkd.service
-        - iwd.service
+        - gdm.service
+        - NetworkManager.service
         - systemd-resolved.service
-        - nftables.service
+        - firewalld.service
         - chronyd.service
         - bluetooth.service
         - power-profiles-daemon.service
         - systemd-boot-update.service
         - systemd-oomd.service
       disabled:
-        - systemd-networkd-wait-online.service
+        - NetworkManager-wait-online.service
     user:
       enabled:
         - podman.socket

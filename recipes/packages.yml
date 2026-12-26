@@ -7,44 +7,36 @@ repos:
 install:
   install-weak-deps: false
   packages:
-    # ---------------------------------------------------------
-    # Noctalia Desktop — componenti host (stack Umbriel, repo Terra)
-    # ---------------------------------------------------------
-    - noctalia-greeter
-    - noctalia
-    - umbriel
-    - luciole
-    - btop
-    - adw-gtk3-theme
-    - dconf
-    - ghostty
-    - gvfs
-    - gvfs-mtp
-    # - gvfs-smb
+    # Desktop, login, terminale e utility GNOME
+    - gnome-shell
+    - gdm
+    - nautilus
+    - ptyxis
+    - gnome-control-center
+    - gnome-backgrounds
+    - xdg-desktop-portal-gnome
+    - firewall-config
+    # Font, portali base e boot splash
     - cascadia-code-nf-fonts
     - adwaita-sans-fonts
     - google-noto-color-emoji-fonts
     - plymouth
     - plymouth-theme-spinner
-    - udisks2
     - xdg-desktop-portal
     - xdg-desktop-portal-gtk
     - xdg-user-dirs
     - xdg-utils
-    - nethogs
-    - lm_sensors
 
-    # Supporto per filesystem e dispositivi rimovibili
+    # Storage e filesystem rimovibili
+    - udisks2
     - dosfstools
     - exfatprogs
     - ntfs-3g
 
-    # ---------------------------------------------------------
-    # Networking (systemd-networkd + iwd + systemd-resolved + nftables)
-    # ---------------------------------------------------------
-    - iwd
+    # Rete
+    - networkmanager
     - systemd-resolved
-    - nftables
+    - firewalld
     - openssh-clients
     - iputils
     - iproute
@@ -52,11 +44,10 @@ install:
     - lsof
     - bluez
     - chrony
-    - systemd-networkd
+    - wireless-regdb
+    - iwlwifi-mvm-firmware
 
-    # ---------------------------------------------------------
-    # Boot, sicurezza e storage
-    # ---------------------------------------------------------
+    # Boot, sicurezza e power
     - systemd-boot-unsigned
     - shim-x64
     - mokutil
@@ -70,32 +61,25 @@ install:
     - systemd-oomd-defaults
     - authselect
     - sbsigntools
-
-    # ---------------------------------------------------------
-    # Audio, power, firmware e hardware ThinkPad T14s Gen 1 AMD
-    # ---------------------------------------------------------
-    - pipewire
-    - pipewire-pulse
-    - wireplumber
-    - alsa-ucm
     - upower
     - power-profiles-daemon
     - fwupd
     - fwupd-efi
-    - wireless-regdb
-    - iwlwifi-mvm-firmware
+
+    # Audio e grafica (ThinkPad T14s Gen 1 AMD)
+    - pipewire
+    - pipewire-pulse
+    - wireplumber
+    - alsa-ucm
     - amd-gpu-firmware
     - amd-ucode-firmware
     - mesa-dri-drivers
     - mesa-vulkan-drivers
     - vulkan-loader
 
-    # ---------------------------------------------------------
     # Flatpak, shell e CLI essenziali
-    # ---------------------------------------------------------
     - flatpak
     - glibc-langpack-it
-    - starship
     - zsh
     - zsh-autosuggestions
     - zsh-syntax-highlighting
@@ -120,18 +104,16 @@ install:
     - bash-completion
     - unzip
     - fastfetch
+    - lm_sensors
+    - nethogs
 
-    # ---------------------------------------------------------
-    # Diagnostica hardware — host
-    # ---------------------------------------------------------
+    # Diagnostica hardware host
     - pciutils
     - usbutils
     - dmidecode
     - smartmontools
     - nvme-cli
 
-    # ---------------------------------------------------------
-    # Containers / Dev
-    # ---------------------------------------------------------
+    # Container e ambienti dev
     - podman
     - toolbox

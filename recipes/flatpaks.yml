@@ -8,14 +8,40 @@ configurations:
       name: flathub
       title: Flathub
     install:
+      # Sistema e utilità
       - com.github.tchx84.Flatseal
-      # - de.haeckerfelix.Fragments
-      # - io.github.flattool.Warehouse
-      # - io.missioncenter.MissionCenter
-      - org.qbittorrent.qBittorrent
-      - org.mozilla.firefox
+      #- io.github.flattool.Warehouse
+      - io.github.kolunmi.Bazaar
+      - io.missioncenter.MissionCenter
+      #- org.gnome.baobab
+      #- org.gnome.Logs
+      #- org.gnome.Firmware
+      #- org.gnome.FileRoller
+      #- com.mattjakeman.ExtensionManager      # NUOVO: gestione estensioni GNOME
+      #- io.gitlab.adhami3310.Impression       # NUOVO: scrive ISO/immagini su USB (utile per i tuoi test)
+      #- org.gnome.Characters                  # NUOVO: caratteri speciali ed emoji
+      #- org.gnome.font-viewer                 # NUOVO: anteprima font (hai FiraCode e Inter)
+      # Produttività GNOME
+      - org.gnome.Calculator
+      - org.gnome.Calendar
+      - org.gnome.clocks
+      #- org.gnome.Contacts
+      - org.gnome.Maps
+      - org.gnome.Papers
+      - org.gnome.TextEditor
+      - org.gnome.Weather
+      #- org.libreoffice.LibreOffice           # NUOVO: suite office
+      #- org.mozilla.Thunderbird               # NUOVO: posta (toglilo se usi webmail)
+      # Media e foto
+      #- org.gnome.Decibels
+      - org.gnome.Loupe
+      - org.gnome.Snapshot
+      #- org.gnome.SimpleScan
+      - org.gnome.Showtime                    # NUOVO: lettore video GNOME
+      # Rete, file e sicurezza
+      - de.haeckerfelix.Fragments
       - org.localsend.localsend_app
-      - io.mpv.Mpv
-      # - com.bitwarden.desktop
-      # - com.github.wwmm.easyeffects
-      # - com.github.jeromerobert.pdfarranger
+      - org.gnome.World.PikaBackup
+      # - org.keepassxc.KeePassXC               # NUOVO: password manager locale
+      # Browser
+      - org.mozilla.firefox
