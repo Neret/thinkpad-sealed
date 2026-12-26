@@ -7,39 +7,42 @@ repos:
 install:
   install-weak-deps: false
   packages:
+
     # Desktop, login, terminale e utility GNOME
     - gnome-shell
     - gdm
     - nautilus
     - ptyxis
     - gnome-control-center
-    - gnome-backgrounds
     - xdg-desktop-portal-gnome
     - firewall-config
 
-    # Font e grafica residui
+    # Font, portali base e boot splash
     - cascadia-code-nf-fonts
+    - adwaita-sans-fonts
     - google-noto-color-emoji-fonts
     - plymouth
     - plymouth-theme-spinner
-    - amd-gpu-firmware
-    - amd-ucode-firmware
+    - xdg-desktop-portal
+    - xdg-desktop-portal-gtk
+    - xdg-user-dirs
+    - xdg-utils
 
-    # Storage e diagnostica
+    # Storage e filesystem rimovibili
     - udisks2
     - dosfstools
     - exfatprogs
     - ntfs-3g
-    - lm_sensors
-    - nethogs
-    - usbutils
-    - dmidecode
-    - smartmontools
-    - nvme-cli
 
     # Rete
-    - NetworkManager
+    - networkmanager
+    - systemd-resolved
     - firewalld
+    - openssh-clients
+    - iputils
+    - iproute
+    - bind-utils
+    - lsof
     - bluez
     - chrony
     - wireless-regdb
@@ -49,19 +52,70 @@ install:
     - systemd-boot-unsigned
     - shim-x64
     - mokutil
+    - efibootmgr
     - cryptsetup
+    - tpm2-tss
+    - tpm2-tools
     - fprintd
     - fprintd-pam
     - zram-generator-defaults
     - systemd-oomd-defaults
+    - authselect
     - sbsigntools
+    - upower
     - power-profiles-daemon
     - fwupd
     - fwupd-efi
 
-    # Audio e container/CLI residui
+    # Audio e grafica (ThinkPad T14s Gen 1 AMD)
+    - pipewire
+    - pipewire-pulse
+    - wireplumber
     - alsa-ucm
+    - amd-gpu-firmware
+    - amd-ucode-firmware
+    - mesa-dri-drivers
+    - mesa-vulkan-drivers
+    - vulkan-loader
+
+    # Flatpak, shell e CLI essenziali
     - flatpak
     - glibc-langpack-it
+    - starship
+    - zsh
+    - zsh-autosuggestions
+    - zsh-syntax-highlighting
+    - shadow-utils
+    - zoxide
+    - bat
+    - eza
+    - fd-find
+    - fzf
+    - ripgrep
+    - ugrep
+    - git-core
+    - which
+    - curl
+    - tar
+    - ncurses
+    - sudo
+    - nano
+    - less
+    - man-db
+    - rsync
+    - bash-completion
+    - unzip
     - fastfetch
+    - lm_sensors
+    - nethogs
+
+    # Diagnostica hardware host
+    - pciutils
+    - usbutils
+    - dmidecode
+    - smartmontools
+    - nvme-cli
+
+    # Container e ambienti dev
+    - podman
     - toolbox
