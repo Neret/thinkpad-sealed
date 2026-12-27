@@ -36,6 +36,8 @@ install:
 
     # Rete
     - NetworkManager
+    - NetworkManager-wifi
+    - wpa_supplicant
     - systemd-resolved
     - firewalld
     - openssh-clients
@@ -47,6 +49,7 @@ install:
     - chrony
     - wireless-regdb
     - iwlwifi-mvm-firmware
+    - realtek-firmware
 
     # Boot, sicurezza e power
     - systemd-boot-unsigned
