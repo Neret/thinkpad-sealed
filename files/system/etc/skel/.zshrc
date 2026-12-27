@@ -10,10 +10,16 @@ if (( EUID == 0 )); then compinit -u; else compinit; fi
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
-if (( $+commands[dircolors] )) && [[ -r "$HOME/.dircolors" ]]; then
-    eval "$(dircolors -b "$HOME/.dircolors")"
+if (( $+commands[dircolors] )); then
+    if [[ -r "$HOME/.dircolors" ]]; then
+        eval "$(dircolors -b "$HOME/.dircolors")"
+    else
+        eval "$(dircolors -b)"
+    fi
     zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 fi
+
+export FZF_DEFAULT_OPTS='--color=16'
 
 (( $+commands[sudo] )) && alias sudo='sudo '
 
@@ -89,9 +95,12 @@ apue() {
 
 if (( $+commands[starship] )); then
     eval "$(starship init zsh)"
-elif [[ -f /run/.containerenv && -f /etc/os-release ]]; then
-    . /etc/os-release
-    PS1="%F{green}%n@$ID%f %B%F{blue}%~%f%b %# "
+elif [[ -f /run/.containerenv ]]; then
+    # legge il nome del container dalla riga name="..."
+    _box=${${(M)${(f)"$(</run/.containerenv)"}:#name=*}#name=}
+    _box=${_box//\"/}
+    PS1="%F{magenta}⬢ ${_box:-container}%f %B%F{blue}%~%f%b %# "
+    unset _box
 else
     PS1="%F{green}%n@fedora%f %B%F{blue}%~%f%b %# "
 fi
