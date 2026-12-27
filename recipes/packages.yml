@@ -18,8 +18,9 @@ install:
     - firewall-config
 
     # Font, portali base e boot splash
-    - cascadia-code-nf-fonts
     - adwaita-sans-fonts
+    - adwaita-mono-fonts
+    - adwaita-icon-theme
     - google-noto-color-emoji-fonts
     - plymouth
     - plymouth-theme-spinner

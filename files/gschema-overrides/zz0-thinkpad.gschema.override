@@ -1,11 +1,11 @@
 [org.gnome.desktop.interface]
 color-scheme='prefer-dark'
-icon-theme='Papirus-Dark'
-#cursor-theme='Bibata-Modern-Ice'
+icon-theme='Adwaita'
+cursor-theme='Adwaita'
 cursor-size=28
-font-name='Inter 12'
-document-font-name='Inter 14'
-monospace-font-name='FiraCode Nerd Font Mono 13'
+font-name='Adwaita Sans 12'
+document-font-name='Adwaita Sans 14'
+monospace-font-name='Adwaita Mono 13'
 clock-show-weekday=true
 show-battery-percentage=true
 enable-hot-corners=false
