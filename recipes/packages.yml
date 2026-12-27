@@ -15,7 +15,7 @@ install:
     - ptyxis
     - gnome-control-center
     - xdg-desktop-portal-gnome
-    - firewall-config
+    # - firewall-config
 
     # Font, portali base e boot splash
     - adwaita-sans-fonts
