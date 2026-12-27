@@ -35,7 +35,7 @@ install:
     - ntfs-3g
 
     # Rete
-    - networkmanager
+    - NetworkManager
     - systemd-resolved
     - firewalld
     - openssh-clients
@@ -81,7 +81,6 @@ install:
     # Flatpak, shell e CLI essenziali
     - flatpak
     - glibc-langpack-it
-    - starship
     - zsh
     - zsh-autosuggestions
     - zsh-syntax-highlighting
