@@ -13,6 +13,7 @@ install:
     - gdm
     - nautilus
     - ptyxis
+    - adw-gtk3-theme
     - gnome-control-center
     - xdg-desktop-portal-gnome
     # - firewall-config
